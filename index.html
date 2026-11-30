@@ -1187,7 +1187,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </li>
 </ul>
 </li>
-<li><a href="#_générer_mon_fichier_adoc_en_live_server">12. Générer mon fichier <code>.adoc</code> en Live Server</a></li>
+<li><a href="#_générer_mon_fichier_adoc_en_live_serve">12. Générer mon fichier <code>.adoc</code> en Live Serve</a></li>
 </ul>
 </div>
 </div>
@@ -6155,11 +6155,17 @@ La détection d&#8217;indisponibilité repose sur les contrôles de santé HTTP 
 </div>
 </div>
 <div class="sect1">
-<h2 id="_générer_mon_fichier_adoc_en_live_server">12. Générer mon fichier <code>.adoc</code> en Live Server</h2>
+<h2 id="_générer_mon_fichier_adoc_en_live_serve">12. Générer mon fichier <code>.adoc</code> en Live Serve</h2>
 <div class="sectionbody">
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-powershell hljs" data-lang="powershell">while ($true) { asciidoctor -o index.html rapport.adoc; Write-Host "[$(Get-Date -Format 'HH:mm:ss')] index.html mis à jour" -ForegroundColor Green; Start-Sleep -Seconds 5 }</code></pre>
+<pre class="highlightjs highlight"><code class="language-powershell hljs" data-lang="powershell">$count=0
+while ($true) {
+  asciidoctor -o index.html rapport.adoc;
+  $count += 1;
+  Write-Host "[$(Get-Date -Format 'HH:mm:ss')] index.html mis à jour $count" -ForegroundColor Green;
+  Start-Sleep -Seconds 5
+}</code></pre>
 </div>
 </div>
 <div class="admonitionblock note">
@@ -6180,7 +6186,7 @@ L&#8217;option <code>-o index.html</code> permet de nommer directement le fichie
 <div id="footer">
 <div id="footer-text">
 Version 2.3<br>
-Last updated 2026-11-27 17:05:19 +0100
+Last updated 2026-11-30 09:16:36 +0100
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/highlight.min.js"></script>

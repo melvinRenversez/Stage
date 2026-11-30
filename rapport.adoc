@@ -4127,11 +4127,17 @@ La détection d'indisponibilité repose sur les contrôles de santé HTTP config
 
 image::image-2.png[]
 
-== Générer mon fichier `.adoc` en Live Server
+== Générer mon fichier `.adoc` en Live Serve
 
 [source, powershell]
 ----
-while ($true) { asciidoctor -o index.html rapport.adoc; Write-Host "[$(Get-Date -Format 'HH:mm:ss')] index.html mis à jour" -ForegroundColor Green; Start-Sleep -Seconds 5 }
+$count=0
+while ($true) { 
+  asciidoctor -o index.html rapport.adoc; 
+  $count += 1; 
+  Write-Host "[$(Get-Date -Format 'HH:mm:ss')] index.html mis à jour $count" -ForegroundColor Green; 
+  Start-Sleep -Seconds 5 
+}
 ----
 
 NOTE: L'option `-o index.html` permet de nommer directement le fichier de sortie HTML en `index.html`, reconnu par défaut par l'extension *Live Server* de VS Code.
