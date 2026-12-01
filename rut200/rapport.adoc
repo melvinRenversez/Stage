@@ -1,0 +1,153 @@
+= Documentation technique : routeur RUT200
+Melvin Renversez
+v2.3, 23-11-2026
+:toc: left
+:toc-title: Sommaire
+:docinfo: shared
+:toclevels: 4
+:sectnums:
+:sectnumlevels: 3
+:imagesdir: images
+:icons: font
+:source-highlighter: highlight.js
+:copy-to-clipboard:
+:autofit-option:
+
+== Introduction
+
+Les routeurs RUT200 sont des routeurs utilisant la technologie 4G pour fournir un accès Internet à des appareils connectés. Ils ne possédent donc jamais la même adresse IP publique, ce qui pose des problémes pour y accéder à distance. L'objectif de ce projet est donc de trouver une solution pour accéder à distance aux routeurs RUT200.
+
+
+== WireGuard / OpenVPN
+
+[cols="1,2,2", options="header"]
+|===
+
+| Critères | WireGuard (Recommandé) | OpenVPN
+
+| *Consommation RAM sur RUT200*
+| *Très faible* (~5 à 10 Mo) — tourne directement dans le noyau Linux.
+| *Moyenne* (~15 à 25 Mo) — tourne en espace utilisateur.
+
+| *Débit réel sur le RUT200*
+| *Élevé (jusqu'à 50-80 Mbit/s)* — algorithmes modernes très légers pour le petit CPU (580 MHz).
+| *Bridé (~10 à 15 Mbit/s max)* — le chiffrement OpenVPN sature vite le CPU du RUT200.
+
+| *Stabilité en 4G / LTE*
+| *Excellente* — gère instantanément les changements d'IP et coupures mobiles sans reconnexion.
+| *Plus lente* — met plusieurs secondes à renégocier le tunnel en cas de micro-coupure 4G.
+
+| *Simplicité sur le VPS*
+| *Très simple* (installation en 2 min avec _wg-easy_, interface web pour créer les clés).
+| *Plus complexe* (gestion d'autorité de certification PKI, certificats `.crt`/`.key`, fichiers `.ovpn`).
+
+| *Contournement de pare-feu*
+| *UDP uniquement* (port 51820 par défaut) — peut être bloqué sur certains réseaux d'entreprise très stricts.
+| *UDP ou TCP (port 443)* — passe à travers presque tous les pare-feu restrictifs.
+|===
+
+
+== Meilleur hébergeur VPS
+
+[cols="2,2,2,2,3", options="header"]
+|===
+
+| Hébergeur | Offre recommandée | Prix mensuel (environ) | Bande passante / Trafic | Localisation & Points forts
+
+| *OVHcloud* _(Recommandé France)_
+| *VPS-1* _(2 vCores, 4 Go RAM, 40 Go NVMe)_
+| *~3,80 € HT/mois* _(~4,55 € TTC)_
+| *Trafic illimité* _(500 Mbit/s garantis)_
+| *Datacenters en France* (Gravelines, Strasbourg), protection Anti-DDoS incluse, facture française avec TVA récupérable.
+
+| *Hetzner Cloud* _(Meilleur rapport perf/prix)_
+| *CX22 / CX23* _(2 vCPU, 4 Go RAM, 40 Go NVMe)_
+| *~4,50 € à 5,50 € HT/mois*
+| *20 To inclus* _(1 Gbit/s, puis ~1 €/To)_
+| *Datacenters en Allemagne / Finlande*, interface ultra-rapide, pare-feu cloud gratuit, facturation à l'heure sans engagement.
+
+| *IONOS* _(Alternative avec support 24/7)_
+| *VPS S+* _(1 vCore, 2 Go RAM, 60 Go NVMe)_
+| *~5 € HT/mois* _(après promo d'appel)_
+| *Trafic illimité* _(jusqu'à 1 Gbit/s)_
+| *Datacenters en Europe* (Allemagne, Espagne, RU), support téléphonique 24/7 inclus, mais frais de mise en service (~10 €).
+
+| *Scaleway* _(Cloud français modulable)_
+| *STARDUST1-S + IPv4* _(1 vCPU, 1 Go RAM, 10 Go SSD)_
+| *~3,30 € HT/mois* _(instance + IPv4)_
+| *Trafic illimité* _(100 Mbit/s)_
+| *Datacenters à Paris*, très économe, mais configuration plus technique (IPv4 publique et stockage facturés en option).
+|===
+
+== OVH
+
+image::image-13.png[]
+
+=== Server VPS-1
+
+image::image-14.png[]
+
+=== Caractéristiques matérielles et logicielles
+
+[cols="1,2", options="header"]
+|===
+
+| Paramètre | Spécification retenue
+
+| *Hébergeur / Offre*
+| https://www.ovhcloud.com/fr/vps/configurator/?planCode=vps-2027-model1[OVHcloud VPS]
+
+| *Processeur (CPU)*
+| 2 vCores
+
+| *Mémoire vive (RAM)*
+| 4 Go RAM
+
+| *Stockage*
+| 40 Go SSD NVMe (Option Local Storage incluse)
+
+| *Bande passante publique*
+| 500 Mbit/s garantis — *Trafic illimité*
+
+| *Adresse IP*
+| 1× IPv4 publique dédiée incluse (+ IPv6)
+
+| *Système d'exploitation*
+| Ubuntu 26.04 LTS
+
+| *Sauvegarde*
+| Option _Automated Backup Standard_ incluse (sauvegarde quotidienne automatique)
+
+| *Coût annuel*
+| *45,72 € HT / an* (soit 3,81 € HT/mois avec engagement 12 mois — 54,86 € TTC)
+|===
+
+
+[NOTE]
+====
+*WireGuard* fonctionne directement dans le noyau Linux (*kernel space*) et ne maintient pas de session TCP lourde : un tunnel actif au repos ne consomme quasiment aucun cycle CPU et seulement quelques centaines d'octets de RAM. C'est le *débit cumulé des transferts simultanés* (et non le nombre de routeurs connectés) qui sollicite le processeur.
+====
+
+=== Plan d'adressage IP
+
+image::mermaid-diagram-2026-12-01-140449.png[]
+
+* Administration / supervision :
+** ** Réseau : 10.200.0.0/27 ** 
+** **Plage utilisable : 10.200.0.1 à 10.200.0.30 **
+** **Capacité : 30 adresses IP utilisables ** 
+
+* Sites distants : 
+** ** Réseau : 10.200.1.0/24 ** 
+** **Plage utilisable : 10.200.1.1 à 10.200.1.254**
+** ** Capacité : 254 adresses IP utilisables ** 
+
+== WireGuard (wg-easy)
+
+**wg-easy** permet de créer un serveur WireGuard a l'aide d'un docker. Il fournit une interface web pour gérer les clients plus facilement sans avoir à utiliser de terminal.
+
+.Image d'un seveur WireGuard de test
+image::image-15.png[]
+
+
+* Sur cette image, on peut voir l'interface web de wg-easy. On peut y voir les clients connectés, leurs adresses IP ainsi que les statistiques de connexion.

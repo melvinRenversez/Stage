@@ -1,0 +1,31 @@
+
+flowchart TB
+    
+    subgraph OVH["OVHcloud - VPS"]
+        direction TB
+        VPS["Serveur Linux"]
+        WG["WireGuard Server<br/>10.10.0.1/24"]
+        VPS --> WG
+    end
+
+    subgraph Sites["Sites distants"]
+        direction TB
+        RUT01["RUT200<br/>10.10.1.1/24"]
+        RUT02["RUT200<br/>10.10.1.2/24"]
+        RUT03["RUT200<br/>10.10.1.3/24"]
+    end
+
+    subgraph Administration["Administration"]
+        direction TB
+        PC01["Admin 01<br/>10.10.0.10/24"]
+        PC02["Admin 02<br/>10.10.0.11/24"]
+    end
+
+    WG <-->|VPN WireGuard| RUT01
+    WG <-->|VPN WireGuard| RUT02
+    WG <-->|VPN WireGuard| RUT03
+
+    WG <-->|VPN WireGuard| PC01
+    WG <-->|VPN WireGuard| PC02
+
+    linkStyle 1,2,3,4,5 stroke:#16a34a,stroke-width:2px
