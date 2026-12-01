@@ -945,16 +945,43 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div id="toctitle">Sommaire</div>
 <ul class="sectlevel1">
 <li><a href="#_introduction">1. Introduction</a></li>
-<li><a href="#_wireguard_openvpn">2. WireGuard / OpenVPN</a></li>
-<li><a href="#_meilleur_hébergeur_vps">3. Meilleur hébergeur VPS</a></li>
+<li><a href="#_wireguard_openvpn">2. WireGuard / OpenVPN</a>
+<ul class="sectlevel2">
+<li><a href="#_comparatif_wireguard_vs_openvpn">2.1. Comparatif WireGuard vs OpenVPN</a></li>
+<li><a href="#_conclusion">2.2. Conclusion</a></li>
+</ul>
+</li>
+<li><a href="#_meilleur_hébergeur_vps">3. Meilleur hébergeur VPS</a>
+<ul class="sectlevel2">
+<li><a href="#_comparatif_des_hébergeurs_vps">3.1. Comparatif des hébergeurs VPS</a></li>
+<li><a href="#_conclusion_2">3.2. Conclusion</a></li>
+</ul>
+</li>
 <li><a href="#_ovh">4. OVH</a>
 <ul class="sectlevel2">
 <li><a href="#_server_vps_1">4.1. Server VPS-1</a></li>
 <li><a href="#_caractéristiques_matérielles_et_logicielles">4.2. Caractéristiques matérielles et logicielles</a></li>
-<li><a href="#_plan_dadressage_ip">4.3. Plan d&#8217;adressage IP</a></li>
 </ul>
 </li>
-<li><a href="#_wireguard_wg_easy">5. WireGuard (wg-easy)</a></li>
+<li><a href="#_shéma_réseau_du_vpn">5. Shéma réseau du VPN</a></li>
+<li><a href="#_wireguard_wg_easy">6. WireGuard (wg-easy)</a>
+<ul class="sectlevel2">
+<li><a href="#_test_local_avec_un_routeur_rut200">6.1. Test local avec un routeur RUT200</a>
+<ul class="sectlevel3">
+<li><a href="#_création_dun_client_wireguard_sur_le_serveur_vps_pour_le_routeur_rut200">6.1.1. Création d&#8217;un client WireGuard sur le serveur VPS pour le routeur RUT200.</a></li>
+<li><a href="#_configuration_du_routeur_rut200_pour_se_connecter_au_serveur_wireguard">6.1.2. Configuration du routeur RUT200 pour se connecter au serveur WireGuard.</a>
+<ul class="sectlevel4">
+<li><a href="#_fichier_de_configuration_du_client_wireguard_pour_le_routeur_rut200">Fichier de configuration du client WireGuard pour le routeur RUT200.</a></li>
+<li><a href="#_configuration_du_routeur_rut200_pour_se_connecter_au_serveur_wireguard_2">Configuration du routeur RUT200 pour se connecter au serveur WireGuard.</a></li>
+<li><a href="#_ajout_dune_peers_sur_le_routeur_rut200_afin_quil_sache_a_quel_serveur_se_connecter">Ajout d&#8217;une <strong>Peers</strong> sur le routeur RUT200 afin qu&#8217;il sache a quel serveur se connecter.</a></li>
+</ul>
+</li>
+<li><a href="#_vérification_de_la_connexion_entre_le_routeur_rut200_et_le_serveur_wireguard">6.1.3. Vérification de la connexion entre le routeur RUT200 et le serveur WireGuard.</a></li>
+<li><a href="#_nous_pouvons_maintenant_accéder_au_routeur_rut200_depuis_le_serveur_vps_en_utilisant_ladresse_ip_privée_du_routeur_10_200_0_4">6.1.4. Nous pouvons maintenant accéder au routeur RUT200 depuis le serveur VPS en utilisant l&#8217;adresse IP privée du routeur (10.200.0.4).</a></li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
 </div>
 </div>
@@ -970,6 +997,8 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="sect1">
 <h2 id="_wireguard_openvpn">2. WireGuard / OpenVPN</h2>
 <div class="sectionbody">
+<div class="sect2">
+<h3 id="_comparatif_wireguard_vs_openvpn">2.1. Comparatif WireGuard vs OpenVPN</h3>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 20%;">
@@ -1012,10 +1041,19 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </tbody>
 </table>
 </div>
+<div class="sect2">
+<h3 id="_conclusion">2.2. Conclusion</h3>
+<div class="paragraph">
+<p>WireGuard est le protocole VPN recommandé pour ce projet, car il est plus léger et plus rapide que OpenVPN. Il est également plus simple à configurer sur le serveur VPS et sur le routeur RUT200. De plus, <strong>wg-easy</strong> simplifie grandement la gestion des clés et l&#8217;interface web rend l&#8217;installation intuitive.</p>
+</div>
+</div>
+</div>
 </div>
 <div class="sect1">
 <h2 id="_meilleur_hébergeur_vps">3. Meilleur hébergeur VPS</h2>
 <div class="sectionbody">
+<div class="sect2">
+<h3 id="_comparatif_des_hébergeurs_vps">3.1. Comparatif des hébergeurs VPS</h3>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 18.1818%;">
@@ -1064,6 +1102,13 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </tr>
 </tbody>
 </table>
+</div>
+<div class="sect2">
+<h3 id="_conclusion_2">3.2. Conclusion</h3>
+<div class="paragraph">
+<p>OVHcloud est l&#8217;hébergeur VPS recommandé pour ce projet, car il offre un prix compétitif, une bande passante illimitée, des datacenters en France et une protection Anti-DDoS incluse. De plus, OVHcloud propose des réductions pour les engagements sur le long terme et une facturation claire avec TVA récupérable.</p>
+</div>
+</div>
 </div>
 </div>
 <div class="sect1">
@@ -1149,8 +1194,11 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </table>
 </div>
 </div>
-<div class="sect2">
-<h3 id="_plan_dadressage_ip">4.3. Plan d&#8217;adressage IP</h3>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_shéma_réseau_du_vpn">5. Shéma réseau du VPN</h2>
+<div class="sectionbody">
 <div class="imageblock">
 <div class="content">
 <img src="images/mermaid-diagram-2026-12-01-140449.png" alt="mermaid diagram 2026 12 01 140449">
@@ -1194,9 +1242,8 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </div>
 </div>
-</div>
 <div class="sect1">
-<h2 id="_wireguard_wg_easy">5. WireGuard (wg-easy)</h2>
+<h2 id="_wireguard_wg_easy">6. WireGuard (wg-easy)</h2>
 <div class="sectionbody">
 <div class="paragraph">
 <p><strong>wg-easy</strong> permet de créer un serveur WireGuard a l&#8217;aide d&#8217;un docker. Il fournit une interface web pour gérer les clients plus facilement sans avoir à utiliser de terminal.</p>
@@ -1214,13 +1261,127 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </li>
 </ul>
 </div>
+<div class="sect2">
+<h3 id="_test_local_avec_un_routeur_rut200">6.1. Test local avec un routeur RUT200</h3>
+<div class="sect3">
+<h4 id="_création_dun_client_wireguard_sur_le_serveur_vps_pour_le_routeur_rut200">6.1.1. Création d&#8217;un client WireGuard sur le serveur VPS pour le routeur RUT200.</h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/image-20.png" alt="image 20">
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_configuration_du_routeur_rut200_pour_se_connecter_au_serveur_wireguard">6.1.2. Configuration du routeur RUT200 pour se connecter au serveur WireGuard.</h4>
+<div class="sect4">
+<h5 id="_fichier_de_configuration_du_client_wireguard_pour_le_routeur_rut200">Fichier de configuration du client WireGuard pour le routeur RUT200.</h5>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Tout les paramètre de configuration du routeur RUT200 sont fournis par le serveur WireGuard. Il suffit de télécharger le fichier de configuration du client WireGuard et de copier les informations dans le routeur RUT200.
+</td>
+</tr>
+</table>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/image-22.png" alt="image 22">
+</div>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_configuration_du_routeur_rut200_pour_se_connecter_au_serveur_wireguard_2">Configuration du routeur RUT200 pour se connecter au serveur WireGuard.</h5>
+<div class="imageblock">
+<div class="content">
+<img src="images/image-17.png" alt="image 17">
+</div>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+Ici je me connecte au routeur RUT200 en étant connecté au réseau local du routeur (192.168.1.1).
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_ajout_dune_peers_sur_le_routeur_rut200_afin_quil_sache_a_quel_serveur_se_connecter">Ajout d&#8217;une <strong>Peers</strong> sur le routeur RUT200 afin qu&#8217;il sache a quel serveur se connecter.</h5>
+<div class="imageblock">
+<div class="content">
+<img src="images/image-23.png" alt="image 23">
+</div>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+Il ne faut pas oublier de cocher la case <strong>Route allowed IPs</strong> afin que le routeur RUT200 sache qu&#8217;il doit router le trafic vers le serveur WireGuard.
+</td>
+</tr>
+</table>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Ajout du <strong>Persistent keep alive</strong> pour que le routeur RUT200 envoie un paquet toutes les 25 secondes afin de maintenir la connexion active.</p>
+</li>
+</ul>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/image-21.png" alt="image 21">
+</div>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_vérification_de_la_connexion_entre_le_routeur_rut200_et_le_serveur_wireguard">6.1.3. Vérification de la connexion entre le routeur RUT200 et le serveur WireGuard.</h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/image-16.png" alt="image 16">
+</div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Ici on peut voir que la connection est bien établie entre le routeur RUT200 et le serveur WireGuard grace au information de débit sur l&#8217;interface web de wg-easy.
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_nous_pouvons_maintenant_accéder_au_routeur_rut200_depuis_le_serveur_vps_en_utilisant_ladresse_ip_privée_du_routeur_10_200_0_4">6.1.4. Nous pouvons maintenant accéder au routeur RUT200 depuis le serveur VPS en utilisant l&#8217;adresse IP privée du routeur (10.200.0.4).</h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/image-19.png" alt="image 19">
+</div>
+</div>
+</div>
+</div>
 </div>
 </div>
 </div>
 <div id="footer">
 <div id="footer-text">
 Version 2.3<br>
-Last updated 2026-12-01 14:10:47 +0100
+Last updated 2026-12-01 16:25:56 +0100
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/highlight.min.js"></script>

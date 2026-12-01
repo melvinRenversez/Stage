@@ -20,6 +20,8 @@ Les routeurs RUT200 sont des routeurs utilisant la technologie 4G pour fournir u
 
 == WireGuard / OpenVPN
 
+=== Comparatif WireGuard vs OpenVPN
+
 [cols="1,2,2", options="header"]
 |===
 
@@ -46,8 +48,14 @@ Les routeurs RUT200 sont des routeurs utilisant la technologie 4G pour fournir u
 | *UDP ou TCP (port 443)* — passe à travers presque tous les pare-feu restrictifs.
 |===
 
+=== Conclusion
+
+WireGuard est le protocole VPN recommandé pour ce projet, car il est plus léger et plus rapide que OpenVPN. Il est également plus simple à configurer sur le serveur VPS et sur le routeur RUT200. De plus, **wg-easy** simplifie grandement la gestion des clés et l'interface web rend l'installation intuitive.
+
 
 == Meilleur hébergeur VPS
+
+=== Comparatif des hébergeurs VPS
 
 [cols="2,2,2,2,3", options="header"]
 |===
@@ -78,6 +86,10 @@ Les routeurs RUT200 sont des routeurs utilisant la technologie 4G pour fournir u
 | *Trafic illimité* _(100 Mbit/s)_
 | *Datacenters à Paris*, très économe, mais configuration plus technique (IPv4 publique et stockage facturés en option).
 |===
+
+=== Conclusion
+
+OVHcloud est l'hébergeur VPS recommandé pour ce projet, car il offre un prix compétitif, une bande passante illimitée, des datacenters en France et une protection Anti-DDoS incluse. De plus, OVHcloud propose des réductions pour les engagements sur le long terme et une facturation claire avec TVA récupérable. 
 
 == OVH
 
@@ -128,7 +140,7 @@ image::image-14.png[]
 *WireGuard* fonctionne directement dans le noyau Linux (*kernel space*) et ne maintient pas de session TCP lourde : un tunnel actif au repos ne consomme quasiment aucun cycle CPU et seulement quelques centaines d'octets de RAM. C'est le *débit cumulé des transferts simultanés* (et non le nombre de routeurs connectés) qui sollicite le processeur.
 ====
 
-=== Plan d'adressage IP
+== Shéma réseau du VPN
 
 image::mermaid-diagram-2026-12-01-140449.png[]
 
@@ -151,3 +163,57 @@ image::image-15.png[]
 
 
 * Sur cette image, on peut voir l'interface web de wg-easy. On peut y voir les clients connectés, leurs adresses IP ainsi que les statistiques de connexion.
+
+=== Test local avec un routeur RUT200
+
+==== Création d'un client WireGuard sur le serveur VPS pour le routeur RUT200.
+
+image::image-20.png[]
+
+==== Configuration du routeur RUT200 pour se connecter au serveur WireGuard.
+
+===== Fichier de configuration du client WireGuard pour le routeur RUT200.
+NOTE: Tout les paramètre de configuration du routeur RUT200 sont fournis par le serveur WireGuard. Il suffit de télécharger le fichier de configuration du client WireGuard et de copier les informations dans le routeur RUT200.
+
+image::image-22.png[]
+
+===== Configuration du routeur RUT200 pour se connecter au serveur WireGuard.
+
+image::image-17.png[]
+
+IMPORTANT: Ici je me connecte au routeur RUT200 en étant connecté au réseau local du routeur (192.168.1.1).
+
+
+
+===== Ajout d'une **Peers** sur le routeur RUT200 afin qu'il sache a quel serveur se connecter.
+
+image::image-23.png[]
+
+IMPORTANT: Il ne faut pas oublier de cocher la case **Route allowed IPs** afin que le routeur RUT200 sache qu'il doit router le trafic vers le serveur WireGuard.
+
+* Ajout du **Persistent keep alive** pour que le routeur RUT200 envoie un paquet toutes les 25 secondes afin de maintenir la connexion active.
+
+image::image-21.png[]
+
+
+==== Vérification de la connexion entre le routeur RUT200 et le serveur WireGuard.
+
+image::image-16.png[]
+
+NOTE: Ici on peut voir que la connection est bien établie entre le routeur RUT200 et le serveur WireGuard grace au information de débit sur l'interface web de wg-easy.
+
+
+==== Nous pouvons maintenant accéder au routeur RUT200 depuis le serveur VPS en utilisant l'adresse IP privée du routeur (10.200.0.4).
+
+image::image-19.png[]
+
+
+
+
+
+
+
+
+
+
+
