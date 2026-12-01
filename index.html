@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapport de stage</title>
+
+    <style>
+        :root {
+            --bg-body: #121417;
+            --bg-surface: #161b22;
+            --bg-elevated: #21262d;
+            --border-default: #30363d;
+            --text-primary: #e1e4e8;
+            --text-muted: #8b949e;
+            --accent-primary: #58a6ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: Arial, sans-serif;
+            background: var(--bg-body);
+            color: var(--text-primary);
+        }
+
+        header {
+            padding: 22px 7%;
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-default);
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        header span {
+            color: var(--accent-primary);
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        h1 {
+            font-size: clamp(30px, 5vw, 42px);
+            margin-bottom: 14px;
+        }
+
+        h1 span {
+            color: var(--accent-primary);
+        }
+
+        .intro p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .projects {
+            width: 100%;
+            max-width: 800px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .project {
+            padding: 30px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-default);
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: .25s ease;
+        }
+
+        .project:hover {
+            background: var(--bg-elevated);
+            border-color: var(--accent-primary);
+            transform: translateY(-4px);
+        }
+
+        .project-icon {
+            font-size: 27px;
+            color: var(--accent-primary);
+            margin-bottom: 25px;
+        }
+
+        .project h2 {
+            font-size: 20px;
+            color: var(--accent-primary);
+            margin-bottom: 12px;
+        }
+
+        .project p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .project-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            font-size: 13px;
+        }
+
+        .project-footer span:last-child {
+            color: var(--accent-primary);
+        }
+
+        footer {
+            padding: 18px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            background: #0d1117;
+            border-top: 1px solid var(--border-default);
+        }
+
+        @media(max-width: 600px) {
+            .projects {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <span>■</span> Rapport de stage
+    </header>
+
+    <main>
+
+        <div class="intro">
+            <h1>Réalisations <span>techniques</span></h1>
+            <p>Présentation des projets réalisés durant le stage.</p>
+        </div>
+
+        <div class="projects">
+
+            <a href="./laimee+gateway/index.html" class="project">
+                <div class="project-icon">⌘</div>
+                <h2>Laimee + Gateway</h2>
+                <p>Documentation technique du projet.</p>
+                <div class="project-footer">
+                    <span>Consulter</span>
+                    <span>↗</span>
+                </div>
+            </a>
+
+            <a href="./rut200/index.html" class="project">
+                <div class="project-icon">◈</div>
+                <h2>RUT200</h2>
+                <p>Documentation technique du routeur.</p>
+                <div class="project-footer">
+                    <span>Consulter</span>
+                    <span>↗</span>
+                </div>
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer>
+        Rapport de stage · Réalisations techniques
+    </footer>
+
+</body>
+</html>
