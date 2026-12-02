@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="generator" content="Asciidoctor 2.0.26">
 <meta name="author" content="Melvin Renversez">
-<title>Documentation technique : routeur RUT200</title>
+<title>Documentation technique : routeur RUT200 + VPN</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700">
 <style>
 /*! Asciidoctor default stylesheet | MIT License | https://asciidoctor.org */
@@ -1053,7 +1053,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </head>
 <body class="article toc2 toc-left">
 <div id="header">
-<h1>Documentation technique : routeur RUT200</h1>
+<h1>Documentation technique : routeur RUT200 + VPN</h1>
 <div class="details">
 <span id="author" class="author">Melvin Renversez</span><br>
 <span id="revnumber">version 2.3,</span>
@@ -1086,16 +1086,27 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <ul class="sectlevel2">
 <li><a href="#_test_local_avec_un_routeur_rut200">6.1. Test local avec un routeur RUT200</a>
 <ul class="sectlevel3">
-<li><a href="#_création_dun_client_wireguard_sur_le_serveur_vps_pour_le_routeur_rut200">6.1.1. Création d&#8217;un client WireGuard sur le serveur VPS pour le routeur RUT200.</a></li>
-<li><a href="#_configuration_du_routeur_rut200_pour_se_connecter_au_serveur_wireguard">6.1.2. Configuration du routeur RUT200 pour se connecter au serveur WireGuard.</a>
+<li><a href="#_contenue_des_fichiers_de_configuration_du_serveur_wireguard_sur_le_vps">6.1.1. Contenue des fichiers de configuration du serveur WireGuard sur le VPS.</a>
 <ul class="sectlevel4">
-<li><a href="#_fichier_de_configuration_du_client_wireguard_pour_le_routeur_rut200">Fichier de configuration du client WireGuard pour le routeur RUT200.</a></li>
+<li><a href="#_fichier_docker_compose_yml">Fichier <code>docker-compose.yml</code>.</a></li>
+<li><a href="#_fichier_env">Fichier <code>.env</code>.</a></li>
+</ul>
+</li>
+<li><a href="#_configuration_du_serveur_wireguard_sur_le_vps">6.1.2. Configuration du serveur WireGuard sur le VPS.</a>
+<ul class="sectlevel4">
+<li><a href="#_configuration_de_ladressage_ip_utilisée_pour_les_clients_wireguard">Configuration de l&#8217;adressage IP utilisée pour les clients WireGuard.</a></li>
+</ul>
+</li>
+<li><a href="#_création_dun_client_wireguard_sur_le_serveur_vps">6.1.3. Création d&#8217;un client WireGuard sur le serveur VPS.</a></li>
+<li><a href="#_configuration_du_routeur_rut200_pour_se_connecter_au_serveur_wireguard">6.1.4. Configuration du routeur RUT200 pour se connecter au serveur WireGuard.</a>
+<ul class="sectlevel4">
+<li><a href="#_fichier_de_configuration_du_client_wireguard_pour_le_routeur_rut200_xxxxx_conf">Fichier de configuration du client WireGuard pour le routeur RUT200 <code>xxxxx.conf</code>.</a></li>
 <li><a href="#_configuration_du_routeur_rut200_pour_se_connecter_au_serveur_wireguard_2">Configuration du routeur RUT200 pour se connecter au serveur WireGuard.</a></li>
 <li><a href="#_ajout_dune_peers_sur_le_routeur_rut200_afin_quil_sache_a_quel_serveur_se_connecter">Ajout d&#8217;une <strong>Peers</strong> sur le routeur RUT200 afin qu&#8217;il sache a quel serveur se connecter.</a></li>
 </ul>
 </li>
-<li><a href="#_vérification_de_la_connexion_entre_le_routeur_rut200_et_le_serveur_wireguard">6.1.3. Vérification de la connexion entre le routeur RUT200 et le serveur WireGuard.</a></li>
-<li><a href="#_nous_pouvons_maintenant_accéder_au_routeur_rut200_depuis_le_serveur_vps_en_utilisant_ladresse_ip_privée_du_routeur_10_200_0_4">6.1.4. Nous pouvons maintenant accéder au routeur RUT200 depuis le serveur VPS en utilisant l&#8217;adresse IP privée du routeur (10.200.0.4).</a></li>
+<li><a href="#_vérification_de_la_connexion_entre_le_routeur_rut200_et_le_serveur_wireguard">6.1.5. Vérification de la connexion entre le routeur RUT200 et le serveur WireGuard.</a></li>
+<li><a href="#_nous_pouvons_maintenant_accéder_au_routeur_rut200_depuis_le_serveur_vps_en_utilisant_ladresse_ip_privée_du_routeur_10_200_0_4">6.1.6. Nous pouvons maintenant accéder au routeur RUT200 depuis le serveur VPS en utilisant l&#8217;adresse IP privée du routeur (10.200.0.4).</a></li>
 </ul>
 </li>
 </ul>
@@ -1170,6 +1181,13 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="sect1">
 <h2 id="_meilleur_hébergeur_vps">3. Meilleur hébergeur VPS</h2>
 <div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Tertonika propose une solution de Remote Management System (RMS) pour gérer les routeurs RUT200 à distance, mais cette solution est payante avec un coût mensuel par routeur. Ce qui avec un parc de 10 routeurs par exemple, revient à 10x3 = 30 € par mois, soit 360 € par an. Il est donc plus économique de mettre en place un serveur VPN sur un VPS pour gérer tous les routeurs RUT200 à distance. De plus le server VPN peut être utilisé pour d&#8217;autres projets et besoins dans le futur ou meme d&#8217;autres types de routeurs qui ne serais pas de la marque Teltonika. Tous cela rend le projet de VPN sur un VPS plus flexible et plus économique sur le long terme.</p>
+</li>
+</ul>
+</div>
 <div class="sect2">
 <h3 id="_comparatif_des_hébergeurs_vps">3.1. Comparatif des hébergeurs VPS</h3>
 <table class="tableblock frame-all grid-all stretch">
@@ -1236,6 +1254,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="content">
 <img src="images/image-13.png" alt="image 13">
 </div>
+<div class="title">Figure 1. page web ovh avec tout les vps disponible</div>
 </div>
 <div class="sect2">
 <h3 id="_server_vps_1">4.1. Server VPS-1</h3>
@@ -1243,6 +1262,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="content">
 <img src="images/image-14.png" alt="image 14">
 </div>
+<div class="title">Figure 2. page web de la configuration de vps-1</div>
 </div>
 </div>
 <div class="sect2">
@@ -1321,6 +1341,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="content">
 <img src="images/mermaid-diagram-2026-12-01-140449.png" alt="mermaid diagram 2026 12 01 140449">
 </div>
+<div class="title">Figure 3. shéma réseau du vpn fait avec mermaid</div>
 </div>
 <div class="ulist">
 <ul>
@@ -1370,7 +1391,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="content">
 <img src="images/image-15.png" alt="image 15">
 </div>
-<div class="title">Figure 1. Image d&#8217;un seveur WireGuard de test</div>
+<div class="title">Figure 4. Image d&#8217;un seveur WireGuard de test</div>
 </div>
 <div class="ulist">
 <ul>
@@ -1382,17 +1403,215 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="sect2">
 <h3 id="_test_local_avec_un_routeur_rut200">6.1. Test local avec un routeur RUT200</h3>
 <div class="sect3">
-<h4 id="_création_dun_client_wireguard_sur_le_serveur_vps_pour_le_routeur_rut200">6.1.1. Création d&#8217;un client WireGuard sur le serveur VPS pour le routeur RUT200.</h4>
-<div class="imageblock">
+<h4 id="_contenue_des_fichiers_de_configuration_du_serveur_wireguard_sur_le_vps">6.1.1. Contenue des fichiers de configuration du serveur WireGuard sur le VPS.</h4>
+<div class="sect4">
+<h5 id="_fichier_docker_compose_yml">Fichier <code>docker-compose.yml</code>.</h5>
+<div class="listingblock">
 <div class="content">
-<img src="images/image-20.png" alt="image 20">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">volumes:
+  etc_wireguard:
+
+services:
+  wg-easy:
+    environment:
+      - INSECURE=true
+
+    image: ghcr.io/wg-easy/wg-easy:15.5
+    container_name: wg-easy
+
+    networks:
+      wg:
+        ipv4_address: ${WG_CONTAINER_IPV4}
+
+    volumes:
+      - etc_wireguard:/etc/wireguard
+      - /lib/modules:/lib/modules:ro
+
+    ports:
+      - "${WG_PORT}:${WG_PORT}/udp"
+      - "${HOST_IP}:${WEB_PORT}:${WEB_PORT}/tcp"
+
+    restart: always
+
+    cap_add:
+      - NET_ADMIN
+      - SYS_MODULE
+
+    sysctls:
+      - net.ipv4.ip_forward=1
+      - net.ipv4.conf.all.src_valid_mark=1
+
+networks:
+  wg:
+    driver: bridge
+    ipam:
+      driver: default
+      config:
+        - subnet: ${WG_SUBNET_IPV4}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_fichier_env">Fichier <code>.env</code>.</h5>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-properties hljs" data-lang="properties">WG_CONTAINER_IPV4=10.42.42.42
+WG_SUBNET_IPV4=10.42.42.0/24
+
+HOST_IP=192.168.1.130
+WG_PORT=51820
+WEB_PORT=51821</code></pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">WG_CONTAINER_IPV4</dt>
+<dd>
+<p>Adresse IPv4 statique attribuée au conteneur wg-easy sur le réseau Docker.</p>
+</dd>
+<dt class="hdlist1">WG_SUBNET_IPV4</dt>
+<dd>
+<p>Sous-réseau IPv4 utilisé par le réseau Docker wg. L&#8217;adresse du conteneur doit appartenir à ce sous-réseau.</p>
+</dd>
+<dt class="hdlist1">HOST_IP</dt>
+<dd>
+<p>Adresse IPv4 de l&#8217;hôte Docker sur laquelle l&#8217;interface Web de wg-easy sera accessible.</p>
+</dd>
+<dt class="hdlist1">WG_PORT</dt>
+<dd>
+<p>Port UDP exposé sur l&#8217;hôte Docker pour les connexions VPN WireGuard. Le port interne du conteneur reste fixé à 51820.</p>
+</dd>
+<dt class="hdlist1">WEB_PORT</dt>
+<dd>
+<p>Port TCP exposé sur l&#8217;hôte Docker pour accéder à l&#8217;interface d&#8217;administration Web de wg-easy. Le port interne du conteneur reste fixé à 51821.</p>
+</dd>
+</dl>
 </div>
 </div>
 </div>
 <div class="sect3">
-<h4 id="_configuration_du_routeur_rut200_pour_se_connecter_au_serveur_wireguard">6.1.2. Configuration du routeur RUT200 pour se connecter au serveur WireGuard.</h4>
+<h4 id="_configuration_du_serveur_wireguard_sur_le_vps">6.1.2. Configuration du serveur WireGuard sur le VPS.</h4>
 <div class="sect4">
-<h5 id="_fichier_de_configuration_du_client_wireguard_pour_le_routeur_rut200">Fichier de configuration du client WireGuard pour le routeur RUT200.</h5>
+<h5 id="_configuration_de_ladressage_ip_utilisée_pour_les_clients_wireguard">Configuration de l&#8217;adressage IP utilisée pour les clients WireGuard.</h5>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+Aprés chaque étape qui suit, ne pas oublier d&#8217;enregistrer les modifications en cliquant sur le bouton <code>Sauvegarder</code> situé en bas de la page.
+</td>
+</tr>
+</table>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Accéder au <code>Panel Admin</code> de WireGuard.</p>
+</li>
+</ol>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/image-18.png" alt="image 18">
+</div>
+<div class="title">Figure 5. accerder au panel admin</div>
+</div>
+<div class="olist arabic">
+<ol class="arabic" start="2">
+<li>
+<p>Aller dans l&#8217;onglet <code>Interfaces</code> et <code>Modifier le CIDR</code></p>
+</li>
+</ol>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/image-24.png" alt="image 24">
+</div>
+<div class="title">Figure 6. onglet interfaces du panel admin</div>
+</div>
+<div class="olist arabic">
+<ol class="arabic" start="3">
+<li>
+<p>Modifier le CIDR pour qu&#8217;il corresponde à l&#8217;adressage IP souhaité.</p>
+</li>
+</ol>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/image-25.png" alt="image 25">
+</div>
+<div class="title">Figure 7. modification du CIDR</div>
+</div>
+<div class="olist arabic">
+<ol class="arabic" start="4">
+<li>
+<p>Aller dans l&#8217;onglet <code>Config</code></p>
+</li>
+</ol>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/image-26.png" alt="image 26">
+</div>
+<div class="title">Figure 8. onglet config du panel admin</div>
+</div>
+<div class="olist arabic">
+<ol class="arabic" start="5">
+<li>
+<p>Modifier les IPs autorisées pour qu&#8217;il corresponde à l&#8217;adressage IP souhaité.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_création_dun_client_wireguard_sur_le_serveur_vps">6.1.3. Création d&#8217;un client WireGuard sur le serveur VPS.</h4>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Sur la page d&#8217;accueil de l&#8217;interface web de wg-easy, cliquer sur le bouton <code>Ajouter</code>.</p>
+</li>
+</ol>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/image-27.png" alt="image 27">
+</div>
+<div class="title">Figure 9. page d&#8217;accueil de wg-easy</div>
+</div>
+<div class="olist arabic">
+<ol class="arabic" start="2">
+<li>
+<p>Ajouter les informations du client WireGuard.</p>
+</li>
+</ol>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/image-28.png" alt="image 28">
+</div>
+<div class="title">Figure 10. champs d&#8217;informations du client WireGuard</div>
+</div>
+<div class="olist arabic">
+<ol class="arabic" start="3">
+<li>
+<p>Cliquer sur <code>Créer le client</code>, il apparaîtra alors dans la liste des clients WireGuard sur la page d&#8217;accueil.</p>
+</li>
+</ol>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/image-29.png" alt="image 29">
+</div>
+<div class="title">Figure 11. page d&#8217;accueil de wg-easy avec le client WireGuard</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_configuration_du_routeur_rut200_pour_se_connecter_au_serveur_wireguard">6.1.4. Configuration du routeur RUT200 pour se connecter au serveur WireGuard.</h4>
+<div class="sect4">
+<h5 id="_fichier_de_configuration_du_client_wireguard_pour_le_routeur_rut200_xxxxx_conf">Fichier de configuration du client WireGuard pour le routeur RUT200 <code>xxxxx.conf</code>.</h5>
 <div class="admonitionblock note">
 <table>
 <tr>
@@ -1400,7 +1619,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <i class="fa icon-note" title="Note"></i>
 </td>
 <td class="content">
-Tout les paramètre de configuration du routeur RUT200 sont fournis par le serveur WireGuard. Il suffit de télécharger le fichier de configuration du client WireGuard et de copier les informations dans le routeur RUT200.
+Tous les paramètres de configuration du routeur RUT200 sont fournis par le serveur WireGuard. Il suffit de télécharger le fichier de configuration du client WireGuard en cliquant sur le bouton situé à droite du client sur la page d&#8217;accueil <span class="icon"><i class="fa fa-download"></i></span> et de copier les informations de ce fichier dans la configuration du routeur RUT200.
 </td>
 </tr>
 </table>
@@ -1409,6 +1628,7 @@ Tout les paramètre de configuration du routeur RUT200 sont fournis par le serve
 <div class="content">
 <img src="images/image-22.png" alt="image 22">
 </div>
+<div class="title">Figure 12. fichier de configuration wireguard</div>
 </div>
 </div>
 <div class="sect4">
@@ -1417,6 +1637,7 @@ Tout les paramètre de configuration du routeur RUT200 sont fournis par le serve
 <div class="content">
 <img src="images/image-17.png" alt="image 17">
 </div>
+<div class="title">Figure 13. configuration du routeur RUT200 pour wireguard</div>
 </div>
 <div class="admonitionblock important">
 <table>
@@ -1437,6 +1658,7 @@ Ici je me connecte au routeur RUT200 en étant connecté au réseau local du rou
 <div class="content">
 <img src="images/image-23.png" alt="image 23">
 </div>
+<div class="title">Figure 14. configuration du routeur RUT200 pour acceder au serveur WireGuard</div>
 </div>
 <div class="admonitionblock important">
 <table>
@@ -1461,15 +1683,17 @@ Il ne faut pas oublier de cocher la case <strong>Route allowed IPs</strong> afin
 <div class="content">
 <img src="images/image-21.png" alt="image 21">
 </div>
+<div class="title">Figure 15. ajout du persistent keep alive sur le routeur RUT200</div>
 </div>
 </div>
 </div>
 <div class="sect3">
-<h4 id="_vérification_de_la_connexion_entre_le_routeur_rut200_et_le_serveur_wireguard">6.1.3. Vérification de la connexion entre le routeur RUT200 et le serveur WireGuard.</h4>
+<h4 id="_vérification_de_la_connexion_entre_le_routeur_rut200_et_le_serveur_wireguard">6.1.5. Vérification de la connexion entre le routeur RUT200 et le serveur WireGuard.</h4>
 <div class="imageblock">
 <div class="content">
 <img src="images/image-16.png" alt="image 16">
 </div>
+<div class="title">Figure 16. page d&#8217;accueil de wg-easy avec le client WireGuard connecté</div>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -1485,11 +1709,12 @@ Ici on peut voir que la connection est bien établie entre le routeur RUT200 et 
 </div>
 </div>
 <div class="sect3">
-<h4 id="_nous_pouvons_maintenant_accéder_au_routeur_rut200_depuis_le_serveur_vps_en_utilisant_ladresse_ip_privée_du_routeur_10_200_0_4">6.1.4. Nous pouvons maintenant accéder au routeur RUT200 depuis le serveur VPS en utilisant l&#8217;adresse IP privée du routeur (10.200.0.4).</h4>
+<h4 id="_nous_pouvons_maintenant_accéder_au_routeur_rut200_depuis_le_serveur_vps_en_utilisant_ladresse_ip_privée_du_routeur_10_200_0_4">6.1.6. Nous pouvons maintenant accéder au routeur RUT200 depuis le serveur VPS en utilisant l&#8217;adresse IP privée du routeur (10.200.0.4).</h4>
 <div class="imageblock">
 <div class="content">
 <img src="images/image-19.png" alt="image 19">
 </div>
+<div class="title">Figure 17. page web du routeur RUT200 accessible depuis le serveur VPS</div>
 </div>
 </div>
 </div>
@@ -1499,7 +1724,7 @@ Ici on peut voir que la connection est bien établie entre le routeur RUT200 et 
 <div id="footer">
 <div id="footer-text">
 Version 2.3<br>
-Last updated 2026-12-01 16:25:56 +0100
+Last updated 2026-12-02 12:02:59 +0100
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/highlight.min.js"></script>
