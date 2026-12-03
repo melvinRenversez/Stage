@@ -1,0 +1,86 @@
+
+
+
+[cols="1,1", options="header"]
+|===
+| Server | Client
+
+| PublicKey (Client)
+| PublicKey (Server)
+
+| Description
+| PublicKey (Client)
+
+| AllowedIPs
+| AllowedIPs
+
+| Routes allowed IPs
+| PrivateKey
+
+|
+| Endpoint
+
+|
+| PersistentKeepalive
+|===
+
+IMPORTANT: **IP Static simuler du routeur 91.250.86.27**
+
+== Config à ajouter au server pour ajouter un client sur le server
+
+=== Config interne server
+
+[source, bash]
+----
+config interface 'BESTTIC'
+        option listen_port '51820'
+        option proto 'wireguard'
+        list addresses '10.200.0.1/24'
+        option disabled '0'
+        option public_key 'i59yJrKCWCEI3Uh7W59mpOV10eKXslcomEZfteKXTwA='
+        option private_key 'yIUJ6aih+fT6EQlGmFg1xeWPWcbe7PPfrTimMe38z3A='
+----
+
+=== Config interne ajout d'un client
+
+[source, bash]
+----
+cat << EOF >> /etc/config/network
+
+config wireguard_BESTTIC 'Pc_Win'
+        option force_tunlink '0'
+        option tunlink 'any'
+        option route_allowed_ips '1'
+        list allowed_ips '10.200.0.2/32'
+        option description 'pc Windows Test'
+        option public_key '2Rsae2vZtzPidPfhfpufbWjBme6sNWOsqIscesndGRY='
+
+EOF
+----
+
+
+== Config à ajouter au client pour se connecter au server
+
+[source, bash]
+----
+cat << EOF >> /etc/config/network
+config interface 'BESTTIC'
+        option public_key 'wQ4PT2CMT3sU6E+5Imbe9RcfsNEX9GYQShH27y3TQXA='
+        option private_key 'UFs1CkrLXMP/h/fbBwDLu/40WD9jKjiGp9vcAWGoqUo='
+        option listen_port '51820'
+        option proto 'wireguard'
+        option disabled '0'
+        list addresses '10.200.0.12/32'
+
+config wireguard_BESTTIC 'SERVER'
+        option endpoint_host '91.250.86.27'
+        option endpoint_port '51820'
+        option force_tunlink '0'
+        option tunlink 'any'
+        option public_key 'i59yJrKCWCEI3Uh7W59mpOV10eKXslcomEZfteKXTwA='
+        option description 'Server '
+        option route_allowed_ips '1'
+        option persistent_keepalive '25'
+        list allowed_ips '10.200.0.0/24'
+EOF
+----

@@ -339,7 +339,11 @@ NOTE: Ici on peut voir que la connection est bien établie entre le routeur RUT2
 image::image-19.png[]
 
 
+== Routeur avec ip fixe
 
+=== Config des zones du routeur serveur
+
+image::image.png[]
 
 
 
