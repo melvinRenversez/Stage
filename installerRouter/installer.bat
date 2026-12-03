@@ -41,11 +41,13 @@ rem ============================================================
 echo  ----------------------------------------------------------------
 exit /b
 
-
 rem ============================================================
 rem TIMEOUT
 rem ============================================================
 
+:TO
+timeout /t 2 >nul
+exit /b
 
 rem ============================================================
 rem VERIFY IP
@@ -83,6 +85,44 @@ for /f "tokens=1-4 delims=." %%a in ("!IP!") do (
 
 endlocal
 exit /b 0
+
+
+
+rem ============================================================
+rem VERIFY LENGTH
+rem ============================================================
+
+:VERIFY_LENGTH
+setlocal EnableDelayedExpansion
+
+set "TEXT=%~1"
+set "MIN=%~2"
+set "MAX=%~3"
+
+set /a LENGTH=0
+
+:COUNT_LENGTH
+if not "!TEXT!"=="" (
+    set "TEXT=!TEXT:~1!"
+    set /a LENGTH+=1
+    goto COUNT_LENGTH
+)
+
+if !LENGTH! LSS !MIN! (
+    endlocal
+    exit /b 1
+)
+
+if !LENGTH! GTR !MAX! (
+    endlocal
+    exit /b 1
+)
+
+endlocal
+exit /b 0
+
+
+
 
 
 
@@ -167,7 +207,7 @@ if /i "%VALID_ENV%"=="Y" (
     goto PAGE02
 )else (
     echo  [!] Configuration refusee.
-    timeout /t 2 >nul
+    call :TO
     goto :MENU
 )
 
@@ -201,7 +241,7 @@ if errorlevel 1 (
     echo   [ERREUR] Adresse IP invalide.
     echo   Veuillez saisir une adresse IPv4 valide.
     echo.
-    timeout /t 2 >nul
+    call :TO
     goto PAGE02
 )
 
@@ -227,6 +267,90 @@ echo.
 
 set "ROUTER_NAME="
 set /p "ROUTER_NAME=Nom : "
+
+
+call :VERIFY_LENGTH "%ROUTER_NAME%" 1 8
+
+
+if errorlevel 1 (
+    echo.
+    echo   [ERREUR] Le nom doit contenir entre 1 et 8 caracteres.
+    echo.
+    call :TO
+    goto :PAGE03
+)
+
+goto :PAGE04
+
+
+
+:PAGE04
+cls
+call :LOGO
+
+echo  [04 / 05]  CONFIGURATION DE LA DESCRIPTION DU ROUTEUR
+
+call :LINE
+echo.
+echo   Veuillez saisir une description pour votre routeur.
+echo.
+echo   Ce champ est facultatif et peut etre laisse vide.
+echo.
+call :LINE
+echo.
+
+set "ROUTER_DESCRIPTION="
+set /p "ROUTER_DESCRIPTION=Description : "
+
+goto :PAGE05
+
+
+
+
+
+
+
+
+:PAGE05
+cls 
+call :LOGO
+
+
+echo  [04 / 05]  Confirmation des donnees du routeur
+
+call :LINE
+echo.
+echo   Veuillez prendre connaissance des informations suivantes :
+echo.
+echo        Configuration correct       : Y
+echo        Configuration incorrect     : N
+echo.
+echo   Si la configuration de votre routeur ne vous convient pas
+echo   vous pouvez annueller en appuyant sur N et refair votre 
+echo   configuration sinon appuyter sur Y
+echo.
+
+call :LINE
+echo.
+echo   CONFIGURATION DE VOTRE ROUTERUR :
+echo.
+echo     ROUTEUR_IP                  :  %ROUTER_IP%
+echo     ROUTEUR_NAME                :  %ROUTER_NAME%
+echo     ROUTEUR_DESCRIPTION         :  %ROUTER_DESCRIPTION%
+echo.
+call :LINE
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
