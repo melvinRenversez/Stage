@@ -2,14 +2,17 @@ echo off
 setlocal EnableDelayedExpansion
 
 title BESTTIC - WireGuard Installer
-color 0F
 mode con: cols=75 lines=42
+color 07
 
+set "CLIENT_SCRIPT_PATH=./scripts/conf.client.sh"
+set "SERVER_SCRIPT_PATH=./scripts/conf.server.sh"
 
+if not exist ".\scripts\" (
+    mkdir ".\scripts"
+)
 
-
-
-goto MENU
+goto :SSHS
 
 
 rem ============================================================
@@ -123,40 +126,147 @@ exit /b 0
 
 
 
+rem ============================================================
+rem VERIFY IP IN SUBNET
+rem ============================================================
+
+:IP_IN_SUBNET
+setlocal
+
+set "CHECK_IP=%~1"
+set "CHECK_NETWORK=%~2"
+
+powershell -NoProfile -Command ^
+ "$ErrorActionPreference='Stop';" ^
+ "try {" ^
+ "  $ip=[Net.IPAddress]::Parse($env:CHECK_IP);" ^
+ "  $parts=$env:CHECK_NETWORK -split '/';" ^
+ "  $net=[Net.IPAddress]::Parse($parts[0]);" ^
+ "  $prefix=[int]$parts[1];" ^
+ "  if ($ip.AddressFamily -ne 'InterNetwork' -or $net.AddressFamily -ne 'InterNetwork' -or $prefix -lt 0 -or $prefix -gt 32) { exit 2 };" ^
+ "  $a=$ip.GetAddressBytes(); $b=$net.GetAddressBytes();" ^
+ "  for ($i=0; $i -lt 4; $i++) {" ^
+ "    $bits=[Math]::Min(8,[Math]::Max(0,$prefix-(8*$i)));" ^
+ "    if ($bits -gt 0) {" ^
+ "      $mask=(255 -shl (8-$bits)) -band 255;" ^
+ "      if (($a[$i] -band $mask) -ne ($b[$i] -band $mask)) { exit 1 };" ^
+ "    }" ^
+ "  };" ^
+ "  exit 0;" ^
+ "} catch { exit 2 }"
+
+set "RESULT=%ERRORLEVEL%"
+
+endlocal & exit /b %RESULT%
 
 
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@REM  =============================================================
+@REM                            MENU
+@REM  =============================================================
 
 
 :MENU
 cls
 call :LOGO
 
+
 echo.
 echo   Bienvenue dans l'assistant d'installation BESTTIC.
 echo.
-echo   Cet assistant vous guidera dans la configuration et
-echo   l'installation automatique de WIREGUARD sur vos deux routeurs.
+echo   Cet assistant vous accompagnera tout au long du processus
+echo   de configuration et de deploiement automatique de WIREGUARD
+echo   sur vos routeurs.
 echo.
 echo   ETAPES DE L'INSTALLATION :
 echo.
 echo      [01] Verification du fichier .env
-echo      [02] Configuration de l'ip du routeur
-echo      [03] Configuration du nom du routeur
-echo      [04] Configuration de la description du routeur
-echo      [05] Confirmation des donnees du routeur
-echo      [04] ...
-echo      [05] ...
+echo      [02] Configuration de l'adresse IP local du routeur
+echo      [03] Configuration de l'adresse IP Wireguard du routeur
+echo      [04] Definition du nom du routeur
+echo      [05] Definition de la description du routeur
+echo      [06] Verification et confirmation des parametres du routeur
+echo      [07] Generation des clef Wireguard du client
+echo      [08] Configuration du script client (.sh)
+echo      [09] Configuration du script serveur (.sh)
+echo      [10] Envoie de la configuration client
+echo      [11] Envoie de la configuration server
+echo      [12] Test ping 
 echo.
 call :LINE
 echo.
-echo   Appuyez sur ENTREE pour commencer l'installation.
+echo   Appuyez sur ENTREE pour demarrer le processus d'installation.
 pause >nul
+goto :PAGE01
+
+@REM  =============================================================
+@REM                           END MENU
+@REM  =============================================================
 
 
 
+
+
+
+
+@REM  =============================================================
+@REM                          PAGE 01
+@REM  =============================================================
 
 
 :PAGE01
@@ -188,6 +298,7 @@ echo   PARAMETRES DE CONFIGURATION :
 echo.
 echo     SERVER_IP           :  %SERVER_IP%
 echo     SERVER_PORT         :  %SERVER_PORT%
+echo     SERVER_WG_IP        :  %SERVER_WG_IP%
 echo     ROUTE_ALLOWED_IPS   :  %ROUTE_ALLOWED_IPS%
 echo     KEEPALIVE           :  %KEEPALIVE%
 echo     LIST_ALLOWED_IPS    :  %LIST_ALLOWED_IPS%
@@ -195,11 +306,8 @@ echo     SERVER_PUBLIC_KEY   :  %SERVER_PUBLIC_KEY%
 echo     CLIENT_GROUP_NAME   :  %CLIENT_GROUP_NAME%
 echo.
 call :LINE
+echo.
 
-goto :PAGE01_CHOICE
-
-
-:PAGE01_CHOICE
 set "VALID_ENV="
 set /p "VALID_ENV=Votre validation [Y/N] : "
 
@@ -212,29 +320,56 @@ if /i "%VALID_ENV%"=="Y" (
 )
 
 
+@REM  =============================================================
+@REM                         END PAGE 01
+@REM  =============================================================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@REM  =============================================================
+@REM                          PAGE 02
+@REM  =============================================================
+
 
 :PAGE02
 cls
 call :LOGO
 
-echo  [02 / 05]  CONFIGURATION DE L'ADRESSE IP DU ROUTEUR
+echo  [02 / 05]  CONFIGURATION DE L'ADRESSE IP LOCALE DU ROUTEUR
 
 call :LINE
 echo.
-echo   Veuillez indiquer l'adresse IP de votre routeur.
+echo   Veuillez renseigner l'adresse IP locale de votre routeur.
 echo.
-echo   - Appuyez sur ENTREE pour utiliser l'adresse par defaut : 192.168.1.1.
+echo   - Appuyez sur ENTREE pour conserver l'adresse par defaut :
+echo         192.168.1.1.
 echo   - Saisissez une autre adresse IP si necessaire.
 echo.
 call :LINE
 echo.
 
-set "ROUTER_IP="
-set /p "ROUTER_IP=Adresse IP [192.168.1.1] : "
+set "ROUTER_LOCAL_IP="
+set /p "ROUTER_LOCAL_IP=Adresse IP locale [192.168.1.1] : "
 
-if not defined ROUTER_IP set "ROUTER_IP=192.168.1.1"
+if not defined ROUTER_LOCAL_IP set "ROUTER_LOCAL_IP=192.168.1.1"
 
-call :VERIFY_IP "%ROUTER_IP%"
+call :VERIFY_IP "%ROUTER_LOCAL_IP%"
 
 if errorlevel 1 (
     echo.
@@ -248,47 +383,190 @@ if errorlevel 1 (
 goto :PAGE03
 
 
+@REM  =============================================================
+@REM                         END PAGE 02
+@REM  =============================================================
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@REM  =============================================================
+@REM                          PAGE 03
+@REM  =============================================================
 
 :PAGE03
 cls
 call :LOGO
 
-echo  [03 / 05]  CONFIGURATION DU NOM DU ROUTEUR
+echo  [03 / 00]  CONFIGURATION DE L'ADRESSE IP WIREGUARD DU ROUTEUR
 
 call :LINE
 echo.
-echo   Veuillez indiquer le nom de votre routeur.
+echo   Veuillez renseigner l'adresse IP WireGuard de votre routeur.
 echo.
-echo   Le nom du routeur ne doit pas depasser 8 caracteres.
+echo    - Indiquez l'adresse IP qui sera attribuee a votre machine
+echo      sur le reseau WireGuard : %LIST_ALLOWED_IPS%.
+echo.
+call :LINE
+echo.
+
+set "ROUTER_WG_IP="
+set /p "ROUTER_WG_IP=Adresse IP WireGuard [%LIST_ALLOWED_IPS%] : "
+
+set "CONFIRM_WG_IP=N"
+
+call :VERIFY_IP "%ROUTER_WG_IP%"
+
+if errorlevel 1 (
+    echo.
+    call :LINE
+    echo.
+    echo   [ERREUR] Adresse IP invalide.
+    echo   Veuillez saisir une adresse IPv4 valide.
+    echo.
+    call :LINE
+    echo.
+    call :TO
+    goto :PAGE03
+)
+
+
+call :IP_IN_SUBNET "%ROUTER_WG_IP%" "%LIST_ALLOWED_IPS%"
+
+set "IP_CHECK_RESULT=%errorlevel%"
+
+if "%IP_CHECK_RESULT%"=="1" (
+    echo.
+    call :LINE
+    echo.
+    echo   [AVERTISSEMENT] L'adresse IP saisie ne fait pas partie
+    echo   du sous-reseau autorise : %LIST_ALLOWED_IPS%.
+    echo.
+    echo   Souhaitez-vous conserver cette adresse IP ?
+    echo   Adresse saisie : %ROUTER_WG_IP%
+    echo.
+    echo   En choisissant N, vous pourrez saisir une autre adresse.
+    echo.
+    call :LINE
+    echo.
+    set /p "CONFIRM_WG_IP=Continuer [Y/N] : "
+)else (
+    set "CONFIRM_WG_IP=Y"
+)
+
+if /i "%CONFIRM_WG_IP%"=="Y" (
+    goto :PAGE04
+)else (
+    echo  [!] Adresse IP WireGuard refusee.
+    call :TO
+    goto :PAGE03
+)
+
+@REM  =============================================================
+@REM                         END PAGE 03
+@REM  =============================================================
+
+
+
+
+
+
+
+
+@REM  =============================================================
+@REM                          PAGE 04
+@REM  =============================================================
+
+
+
+@REM  =============================================================
+@REM                          PAGE 04
+@REM  =============================================================
+
+:PAGE04
+cls
+call :LOGO
+
+echo  [04 / 00]  CONFIGURATION DU NOM DU ROUTEUR
+
+call :LINE
+echo.
+echo   Veuillez renseigner le nom de votre routeur.
+echo.
+echo   Ce nom doit contenir entre 1 et 8 caracteres.
+echo   Les espaces seuls ne sont pas autorises.
 echo.
 call :LINE
 echo.
 
 set "ROUTER_NAME="
-set /p "ROUTER_NAME=Nom : "
+set /p "ROUTER_NAME=Nom du routeur : "
 
+REM Verification du contenu de la saisie
+if not defined ROUTER_NAME (
+    echo.
+    echo   [ERREUR] Le nom du routeur ne peut pas etre vide.
+    echo.
+    call :TO
+    goto :PAGE04
+)
 
+if "%ROUTER_NAME: =%"=="" (
+    echo.
+    echo   [ERREUR] Le nom du routeur doit contenir au moins un caractere.
+    echo.
+    call :TO
+    goto :PAGE04
+)
+
+REM Verification de la longueur
 call :VERIFY_LENGTH "%ROUTER_NAME%" 1 8
-
 
 if errorlevel 1 (
     echo.
     echo   [ERREUR] Le nom doit contenir entre 1 et 8 caracteres.
     echo.
     call :TO
-    goto :PAGE03
+    goto :PAGE04
 )
 
-goto :PAGE04
+goto :PAGE05
+
+
+@REM  =============================================================
+@REM                         END PAGE 04
+@REM  =============================================================
 
 
 
-:PAGE04
+
+
+
+@REM  =============================================================
+@REM                          PAGE 05
+@REM  =============================================================
+
+:PAGE05
 cls
 call :LOGO
 
-echo  [04 / 05]  CONFIGURATION DE LA DESCRIPTION DU ROUTEUR
+echo  [05 / 00]  CONFIGURATION DE LA DESCRIPTION DU ROUTEUR
 
 call :LINE
 echo.
@@ -302,77 +580,150 @@ echo.
 set "ROUTER_DESCRIPTION="
 set /p "ROUTER_DESCRIPTION=Description : "
 
-goto :PAGE05
+goto :PAGE06
+
+
+
+@REM  =============================================================
+@REM                         END PAGE 05
+@REM  =============================================================
 
 
 
 
+@REM  =============================================================
+@REM                          PAGE 06
+@REM  =============================================================
 
 
-
-
-:PAGE05
-cls 
+:PAGE06
+cls
 call :LOGO
 
 
-echo  [04 / 05]  Confirmation des donnees du routeur
+echo  [06 / 00]  Confirmation des donnees du routeur
 
 call :LINE
 echo.
-echo   Veuillez prendre connaissance des informations suivantes :
+echo   Veuillez verifier les informations de configuration ci-dessous :
 echo.
-echo        Configuration correct       : Y
-echo        Configuration incorrect     : N
+echo        Configuration valide       : Y
+echo        Configuration invalide      : N
 echo.
-echo   Si la configuration de votre routeur ne vous convient pas
-echo   vous pouvez annueller en appuyant sur N et refair votre 
-echo   configuration sinon appuyter sur Y
+echo   Si les parametres de votre routeur sont incorrects,
+echo   appuyez sur N pour annuler et reprendre la configuration.
+echo.
+echo   Si les informations sont correctes, appuyez sur Y
+echo   pour confirmer et poursuivre l'installation.
 echo.
 
 call :LINE
 echo.
-echo   CONFIGURATION DE VOTRE ROUTERUR :
+echo   CONFIGURATION DE VOTRE ROUTEUR :
 echo.
-echo     ROUTEUR_IP                  :  %ROUTER_IP%
-echo     ROUTEUR_NAME                :  %ROUTER_NAME%
-echo     ROUTEUR_DESCRIPTION         :  %ROUTER_DESCRIPTION%
+echo     ROUTER_LOCAL_IP              :  %ROUTER_LOCAL_IP%
+echo     ROUTER_WG_IP                 :  %ROUTER_WG_IP%
+echo     ROUTER_NAME                  :  %ROUTER_NAME%
+echo     ROUTER_DESCRIPTION           :  %ROUTER_DESCRIPTION%
 echo.
 call :LINE
 
+set "VALID_CONF="
+set /p "VALID_CONF=Votre validation [Y/N] : "
 
+if /i "%VALID_CONF%"=="Y" (
+    goto :PAGE07
+) else (
+    echo  [!] Configuration refusee.
+    call :TO
+    goto :PAGE02
+)
 
+@REM  =============================================================
+@REM                         END PAGE 06
+@REM  =============================================================
 
 
 
 
 
 
+@REM  =============================================================
+@REM                          PAGE 07
+@REM  =============================================================
 
 
 
+:PAGE07
+cls 
+call :LOGO
 
+echo  [07 / 00]  GENERATION DES CLEF WIREGUARD DU CLIENT
+call :LINE
+echo.
 
 
 
+echo   Generation de la cle privee du client...
 
+set "WG_PRIVATE_TMP=%TEMP%\wg_client_private.tmp"
+set "WG_PUBLIC_TMP=%TEMP%\wg_client_public.tmp"
 
+type nul > "%WG_PRIVATE_TMP%"
+icacls "%WG_PRIVATE_TMP%" /inheritance:r /grant:r "%USERNAME%:(F)" >nul 2>&1
 
+wg genkey > "%WG_PRIVATE_TMP%" 2>nul
 
-pause
+if errorlevel 1 (
+    echo   [ERREUR] Impossible de generer la cle privee.
+    call :TO
+    goto :MENU
+)
 
+set /p "CLIENT_PRIVATE_KEY="<"%WG_PRIVATE_TMP%"
+echo   [OK] Cle privee generee avec succes.
+echo.
 
 
 
+echo   Generation de la cle publique du client...
 
+wg pubkey < "%WG_PRIVATE_TMP%" > "%WG_PUBLIC_TMP%"
 
+if errorlevel 1 (
+    echo   [ERREUR] Impossible de generer la cle publique.
+    del "%WG_PRIVATE_TMP%" 2>nul
+    del "%WG_PUBLIC_TMP%" 2>nul
+    call :TO
+    goto :MENU
+)
 
+set /p "CLIENT_PUBLIC_KEY="<"%WG_PUBLIC_TMP%"
+echo   [OK] Cle publique generee avec succes.
+echo.
 
+del "%WG_PRIVATE_TMP%" 2>nul
+del "%WG_PUBLIC_TMP%" 2>nul
 
 
+call :LINE
+echo.
+echo   Generation des cles terminee avec succes.
+echo.
+echo     CLE PRIVEE   :  %CLIENT_PRIVATE_KEY%
+echo     CLE PUBLIQUE :  %CLIENT_PUBLIC_KEY%
+echo.
+call :LINE
 
+echo.
+echo   [OK] Clef generer
+call :TO
+goto :PAGE08
 
 
+@REM  =============================================================
+@REM                         END PAGE 07
+@REM  =============================================================
 
 
 
@@ -383,18 +734,93 @@ pause
 
 
 
+@REM  =============================================================
+@REM                          PAGE 08
+@REM  =============================================================
 
+:PAGE08
+cls
+call :LOGO
 
+echo  [08 / 00]  GENERATION DU SCRIPT DE CONFIGURATION CLIENT
 
+call :LINE
+echo.
+echo  Generation du fichier de configuration WireGuard du client.
+echo.
+echo  Le fichier suivant sera genere avec les parametres reseau
+echo  et les informations de connexion definis precedemment.
+@REM  echo.
+@REM  echo  CONTENU DU FICHIER :
+@REM  echo.
 
+(
+echo cat ^<^< EOF ^>^> /etc/config/network
+echo config interface 'BESTTIC'
+echo         option public_key '%CLIENT_PUBLIC_KEY%'
+echo         option private_key '%CLIENT_PRIVATE_KEY%'
+echo         option listen_port '%SERVER_PORT%'
+echo         option proto 'wireguard'
+echo         list addresses '%ROUTER_WG_IP%/24'
+echo         option disabled '0'
+echo.
+echo config wireguard_BESTTIC 'Server'
+echo         option endpoint_host '%SERVER_IP%'
+echo         option endpoint_port '%SERVER_PORT%'
+echo         option public_key '%SERVER_PUBLIC_KEY%'
+echo         list allowed_ips '%LIST_ALLOWED_IP%'
+echo         option route_allowed_ips '%ROUTE_ALLOWED_IPS%'
+echo         option persistent_keepalive '%KEEPALIVE%'
+echo         list allowed_ips '%SERVER_WG_IP%'
+echo         option description 'BESTTIC - WIREGUARD SERVER'
+echo         option tunlink 'any'
+echo         option force_tunlink '0'
+echo EOF
+echo uci add firewall zone
+echo uci set firewall.@zone[-1].name='wireguard'
+echo uci set firewall.@zone[-1].network='BESTTIC'
+echo uci set firewall.@zone[-1].input='ACCEPT'
+echo uci set firewall.@zone[-1].output='ACCEPT'
+echo uci set firewall.@zone[-1].forward='REJECT'
+echo uci set firewall.@zone[-1].enabled='1'
+echo uci commit firewall
+echo /etc/init.d/firewall restart
+echo uci commit network
+echo /etc/init.d/network reload
+echo ifdown BESTTIC
+echo ifup BESTTIC
+) > %CLIENT_SCRIPT_PATH%
 
+@REM  type local.sh
 
+echo.
+call :LINE
 
+echo.
+echo   Conversion CRLF vers LF...
+echo.
 
+powershell -NoProfile -Command "$p='%CLIENT_SCRIPT_PATH%'; $s=[IO.File]::ReadAllText($p); $s=$s.Replace([string]([char]13+[char]10),[string][char]10); [IO.File]::WriteAllText($p,$s)"
 
+if errorlevel 1 (
+    echo  [ERREUR] Conversion des fins de ligne impossible.
+    del "%TEMP_SCRIPT%"
+    pause
+    exit /b 1
+)
 
+echo   [OK] Format Unix applique.
+echo.
+call :LINE
 
+echo.
+echo   [OK] Fichier generer
+call :TO
+goto :PAGE09
 
+@REM  =============================================================
+@REM                         END PAGE 08
+@REM  =============================================================
 
 
 
@@ -405,26 +831,83 @@ pause
 
 
 
+@REM  =============================================================
+@REM                          PAGE 09
+@REM  =============================================================
 
 
+:PAGE09
+cls
+call :LOGO
 
 
+echo  [09 / 00]  GENERATION DU SCRIPT DE CONFIGURATION SERVEUR
 
 
 
 
+call :LINE
+echo.
+echo  Generation du fichier de configuration WireGuard du client.
+echo.
+echo  Le fichier suivant sera genere avec les parametres reseau
+echo  et les informations de connexion definis precedemment.
+@REM  echo.
+@REM  echo  CONTENU DU FICHIER :
+@REM  echo.
 
+(
+echo cat ^<^< EOF ^>^> /etc/config/network
+echo config wireguard_%CLIENT_GROUP_NAME% '%ROUTER_NAME%'
+echo         option public_key '%CLIENT_PUBLIC_KEY%'
+echo         list allowed_ips '%ROUTER_WG_IP%'
+echo         option description '%ROUTER_DESCRIPTION%'
+echo         option route_allowed_ips '1'
+echo         option force_tunlink '0'
+echo         option tunlink 'any'
+echo EOF
+echo uci commit network
+echo /etc/init.d/network reload
+echo ifdown %CLIENT_GROUP_NAME%
+echo ifup %CLIENT_GROUP_NAME%
+) > %SERVER_SCRIPT_PATH%
 
+@REM  type local.sh
 
+echo.
+call :LINE
 
+echo.
+echo   Conversion CRLF vers LF...
+echo.
 
+powershell -NoProfile -Command "$p='%SERVER_SCRIPT_PATH%'; $s=[IO.File]::ReadAllText($p); $s=$s.Replace([string]([char]13+[char]10),[string][char]10); [IO.File]::WriteAllText($p,$s)"
 
+if errorlevel 1 (
+    echo  [ERREUR] Conversion des fins de ligne impossible.
+    del "%TEMP_SCRIPT%"
+    pause
+    exit /b 1
+)
 
+echo   [OK] Format Unix applique.
+echo.
+call :LINE
 
+echo.
+echo   [OK] Fichier generer
+call :TO
+@REM  goto :PAGE07
 
 
+@REM  =============================================================
+@REM                         END PAGE 09
+@REM  =============================================================
 
+:SSHS
 
+ssh root@192.168.20.1 "sh -s" < ".\scripts\conf.client.sh" > nul 2>&1
+ssh root@192.168.10.1 "sh -s" < ".\scripts\conf.server.sh" > nul 2>&1
 
 
 
@@ -433,66 +916,4 @@ pause
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-goto :MENU
+color 0F
