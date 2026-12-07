@@ -1,3 +1,23 @@
+@REM  =============================================================
+@REM
+@REM  BESTTIC - WireGuard Installer
+@REM
+@REM  Copyright (c) 2026 [Prenom NOM]. All rights reserved.
+@REM
+@REM  Author      : Melvin Renversez
+@REM  Organization: BESTTIC
+@REM  Version     : 1.0.0
+@REM  Description : Automated WireGuard configuration installer.
+@REM
+@REM  This software and its associated files are protected by
+@REM  copyright law.
+@REM
+@REM  Unauthorized copying, modification, distribution or
+@REM  commercial use of this software, in whole or in part,
+@REM  is prohibited without prior written permission.
+@REM
+@REM  =============================================================
+
 echo off
 setlocal EnableDelayedExpansion
 
@@ -12,7 +32,7 @@ if not exist ".\scripts\" (
     mkdir ".\scripts"
 )
 
-goto :SSHS
+goto :MENU
 
 
 rem ============================================================
@@ -159,63 +179,6 @@ set "RESULT=%ERRORLEVEL%"
 
 endlocal & exit /b %RESULT%
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 @REM  =============================================================
 @REM                            MENU
 @REM  =============================================================
@@ -257,11 +220,6 @@ goto :PAGE01
 @REM  =============================================================
 @REM                           END MENU
 @REM  =============================================================
-
-
-
-
-
 
 
 @REM  =============================================================
@@ -325,23 +283,6 @@ if /i "%VALID_ENV%"=="Y" (
 @REM  =============================================================
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 @REM  =============================================================
 @REM                          PAGE 02
 @REM  =============================================================
@@ -386,24 +327,6 @@ goto :PAGE03
 @REM  =============================================================
 @REM                         END PAGE 02
 @REM  =============================================================
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 @REM  =============================================================
@@ -483,18 +406,6 @@ if /i "%CONFIRM_WG_IP%"=="Y" (
 @REM  =============================================================
 
 
-
-
-
-
-
-
-@REM  =============================================================
-@REM                          PAGE 04
-@REM  =============================================================
-
-
-
 @REM  =============================================================
 @REM                          PAGE 04
 @REM  =============================================================
@@ -553,11 +464,6 @@ goto :PAGE05
 @REM                         END PAGE 04
 @REM  =============================================================
 
-
-
-
-
-
 @REM  =============================================================
 @REM                          PAGE 05
 @REM  =============================================================
@@ -587,8 +493,6 @@ goto :PAGE06
 @REM  =============================================================
 @REM                         END PAGE 05
 @REM  =============================================================
-
-
 
 
 @REM  =============================================================
@@ -642,10 +546,6 @@ if /i "%VALID_CONF%"=="Y" (
 @REM  =============================================================
 @REM                         END PAGE 06
 @REM  =============================================================
-
-
-
-
 
 
 @REM  =============================================================
@@ -724,14 +624,6 @@ goto :PAGE08
 @REM  =============================================================
 @REM                         END PAGE 07
 @REM  =============================================================
-
-
-
-
-
-
-
-
 
 
 @REM  =============================================================
@@ -823,14 +715,6 @@ goto :PAGE09
 @REM  =============================================================
 
 
-
-
-
-
-
-
-
-
 @REM  =============================================================
 @REM                          PAGE 09
 @REM  =============================================================
@@ -904,16 +788,121 @@ call :TO
 @REM                         END PAGE 09
 @REM  =============================================================
 
-:SSHS
 
-ssh root@192.168.20.1 "sh -s" < ".\scripts\conf.client.sh" > nul 2>&1
-ssh root@192.168.10.1 "sh -s" < ".\scripts\conf.server.sh" > nul 2>&1
-
-
-
-
-
+@REM  =============================================================
+@REM                          PAGE 10
+@REM  =============================================================
+:PAGE10
+cls
+call :LOGO
 
 
+echo  [10 / 00]  ENVOI DE LA CONFIGURATION CLIENT
+
+call :LINE
+echo.
+echo  La configuration client sera transmis au client via SSH.
+echo.
+echo  Pour effectuer cette operation, veuillez saisir le mot de passe
+echo  root de votre client ci-dessous.
+echo.
+call :LINE
+echo.
+ssh root@%ROUTER_LOCAL_IP% "sh -s" < ".\scripts\conf.client.sh" > nul 2>&1
+
+if errorlevel 1 (
+    echo.
+    echo  [ERREUR] Echec de la connexion SSH.
+    echo  Verifiez le mot de passe root et la connexion au routeur.
+    echo.
+    pause
+    goto :PAGE10
+) else (
+    echo.
+    echo  [OK] Configuration client envoyee avec succes.
+    echo.
+)
+
+@REM  =============================================================
+@REM                         END PAGE 10
+@REM  =============================================================
+
+
+@REM  =============================================================
+@REM                          PAGE 11
+@REM  =============================================================
+:PAGE11
+cls
+call :LOGO
+
+
+echo  [11 / 00]  ENVOI DE LA CONFIGURATION SERVER
+
+call :LINE
+echo.
+echo  La configuration server sera transmis au client via SSH.
+echo.
+echo  Pour effectuer cette operation, veuillez saisir le mot de passe
+echo  root de votre server ci-dessous.
+echo.
+call :LINE
+echo.
+ssh root@%SERVER_IP% "sh -s" < ".\scripts\conf.server.sh" > nul 2>&1
+
+if errorlevel 1 (
+    echo.
+    echo  [ERREUR] Echec de la connexion SSH.
+    echo  Verifiez le mot de passe root et la connexion au routeur.
+    echo.
+    pause
+    goto :PAGE11
+) else (
+    echo.
+    echo  [OK] Configuration server envoyee avec succes.
+    echo.
+    call :TO
+    goto :FINAL
+)
+
+@REM  =============================================================
+@REM                         END PAGE 11
+@REM  =============================================================
+
+
+@REM  =============================================================
+@REM                          PAGE FINAL
+@REM  =============================================================
+:FINAL
+cls
+call :LOGO
+
+echo  [11 / 11]  INSTALLATION TERMINEE
+
+call :LINE
+echo.
+echo       La configuration BESTTIC a ete installee avec succes.
+echo.
+echo       Les fichiers de configuration ont ete transmis
+echo       et appliques sur votre routeur.
+echo.
+call :LINE
+echo.
+echo       [OK] Configuration WireGuard generee.
+echo       [OK] Configuration client envoyee.
+echo       [OK] Installation terminee.
+echo.
+call :LINE
+echo.
+echo       Merci d'avoir utilise BESTTIC.
+echo.
+echo       Appuyez sur une touche pour quitter l'installateur.
+echo.
+pause > nul
+
+exit /b 0
+
+@REM  =============================================================
+@REM                         END PAGE FINAL
+@REM  =============================================================
 
 color 0F
