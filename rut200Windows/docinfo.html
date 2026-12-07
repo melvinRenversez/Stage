@@ -1,0 +1,614 @@
+<style>
+  /* --- 0. VARIABLES DU THÈME --- */
+  :root {
+    --nav-width: 20;
+
+    --bg-body: #111318;
+    --bg-surface: #191C24;
+    --bg-elevated: #242936;
+    --bg-footer: #0D1016;
+    --border-default: #303746;
+
+    --text-primary: #E1E5ED;
+    --text-secondary: #C2C8D3;
+    --text-muted: #929BAA;
+    --text-code: #E1E5ED;
+
+    --accent-primary: #9878D4;
+    --accent-secondary: #7D83C7;
+    --accent-inline-code: #B39AE8;
+  }
+
+  /* --- 1. THÈME SOMBRE --- */
+  body {
+    background-color: var(--bg-body) !important;
+    color: var(--text-primary) !important;
+  }
+
+  /* Titres */
+  h1, h2, h3, h4, h5, h6,
+  #toctitle,
+  .sidebarblock > .content > .title {
+    color: var(--accent-primary) !important;
+  }
+
+  #header h1 {
+    border-bottom-color: var(--border-default) !important;
+  }
+
+  #header .details {
+    color: var(--text-muted) !important;
+    border-bottom-color: var(--border-default) !important;
+  }
+
+  /* --- 2. SOMMAIRE LATÉRAL --- */
+  #toc.toc2 {
+    background-color: var(--bg-surface) !important;
+    border-right: 1px solid var(--border-default) !important;
+
+    width: calc(var(--nav-width) * 1%) !important;
+    min-width: calc(var(--nav-width) * 1%) !important;
+    max-width: calc(var(--nav-width) * 1%) !important;
+
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    height: 100vh !important;
+    overflow-y: auto !important;
+    z-index: 900;
+  }
+
+  /* Décalage du contenu */
+  body.toc2 {
+    padding-left: calc(var(--nav-width) * 1%) !important;
+    padding-right: 0 !important;
+  }
+
+  body.toc2 #header,
+  body.toc2 #content,
+  body.toc2 #footer {
+    width: 95% !important;
+    max-width: 95% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  /* Poignée de redimensionnement */
+  #toc-resizer {
+    position: fixed;
+    top: 0;
+    left: calc(var(--nav-width) * 1% - 5px);
+    width: 10px;
+    height: 100vh;
+    cursor: col-resize !important;
+    z-index: 9999;
+    background-color: transparent;
+  }
+
+  #toc-resizer::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 4px;
+    width: 2px;
+    height: 100%;
+    background-color: transparent;
+    transition: background-color 0.15s ease;
+  }
+
+  #toc-resizer:hover::after,
+  #toc-resizer.resizing::after {
+    background: linear-gradient(
+      180deg,
+      var(--accent-primary),
+      var(--accent-secondary)
+    );
+  }
+
+  /* Liens du sommaire */
+  #toc a,
+  #top-toc a {
+    color: var(--text-secondary) !important;
+    text-decoration: none !important;
+  }
+
+  #toc a:hover,
+  #top-toc a:hover {
+    color: var(--accent-primary) !important;
+  }
+
+  /* --- 3. LIENS ET CONTENU --- */
+  a,
+  a:hover,
+  a:focus,
+  a:active,
+  h1 a,
+  h2 a,
+  h3 a,
+  h4 a,
+  h5 a,
+  h6 a {
+    color: var(--accent-primary) !important;
+    text-decoration: none !important;
+    border-bottom: none !important;
+  }
+
+  /* Code en ligne */
+  :not(pre) > code {
+    background-color: var(--bg-elevated) !important;
+    color: var(--accent-inline-code) !important;
+    border: 1px solid var(--border-default) !important;
+  }
+
+  /* Blocs de code et terminaux */
+  .listingblock pre,
+  .literalblock pre {
+    background-color: var(--bg-surface) !important;
+    color: var(--text-code) !important;
+    border: 1px solid var(--border-default) !important;
+  }
+
+  .listingblock > .title,
+  .literalblock > .title,
+  .imageblock > .title,
+  .tableblock > .title {
+    color: var(--text-muted) !important;
+  }
+
+  /* --- 4. TABLEAUX --- */
+  table.tableblock {
+    width: 100% !important;
+    table-layout: fixed !important;
+    margin: 1.5em auto !important;
+    background-color: var(--bg-surface) !important;
+    border-color: var(--border-default) !important;
+    color: var(--text-primary) !important;
+  }
+
+  table.tableblock thead th {
+    background-color: var(--bg-elevated) !important;
+    color: var(--accent-primary) !important;
+    border-color: var(--border-default) !important;
+    text-align: center !important;
+  }
+
+  table.tableblock td.tableblock {
+    background-color: var(--bg-surface) !important;
+    border-color: var(--border-default) !important;
+    color: var(--text-primary) !important;
+    vertical-align: top !important;
+    padding: 0.8em !important;
+  }
+
+  table.tableblock td.tableblock .listingblock pre {
+    overflow-x: auto !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  /* --- 5. ENCADRÉS --- */
+  .admonitionblock > table {
+    background-color: var(--bg-surface) !important;
+    border: 1px solid var(--border-default) !important;
+  }
+
+  .admonitionblock td.content {
+    color: var(--text-secondary) !important;
+    border-left-color: var(--accent-primary) !important;
+  }
+
+  /* Pied de page */
+  #footer {
+    background-color: var(--bg-footer) !important;
+    color: var(--text-muted) !important;
+  }
+
+  /* Suppression des bordures personnalisées */
+  .listingblock.border-less pre,
+  .literalblock.border-less pre {
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* --- 6. COLORATION SYNTAXIQUE --- */
+  .hljs {
+    display: block;
+    overflow-x: auto;
+    background: var(--bg-surface) !important;
+    color: #C2C8D3 !important;
+  }
+
+  .hljs-comment,
+  .hljs-quote {
+    color: #858D9C !important;
+    font-style: italic;
+  }
+
+  .hljs-keyword,
+  .hljs-selector-tag,
+  .hljs-subst {
+    color: #B39AE8 !important;
+    font-weight: bold;
+  }
+
+  .hljs-string,
+  .hljs-doctag,
+  .hljs-regexp {
+    color: #A3BE8C !important;
+  }
+
+  .hljs-number,
+  .hljs-literal,
+  .hljs-symbol,
+  .hljs-bullet {
+    color: #D8A66A !important;
+  }
+
+  .hljs-variable,
+  .hljs-template-variable,
+  .hljs-attr,
+  .hljs-attribute {
+    color: #D99AA8 !important;
+  }
+
+  .hljs-title,
+  .hljs-section,
+  .hljs-name,
+  .hljs-selector-id,
+  .hljs-selector-class {
+    color: #91A9D8 !important;
+    font-weight: bold;
+  }
+
+  .hljs-type,
+  .hljs-built_in,
+  .hljs-builtin-name,
+  .hljs-params {
+    color: #D8C18D !important;
+  }
+
+  .hljs-meta,
+  .hljs-meta-keyword {
+    color: #80B9C1 !important;
+  }
+
+  .hljs-addition {
+    color: #A3BE8C !important;
+    background-color: rgba(46, 160, 67, 0.15) !important;
+  }
+
+  .hljs-deletion {
+    color: #E58B91 !important;
+    background-color: rgba(248, 81, 73, 0.15) !important;
+  }
+
+  .hljs-emphasis {
+    font-style: italic;
+  }
+
+  .hljs-strong {
+    font-weight: bold;
+  }
+
+  /* --- 7. RESPONSIVE : MOBILE --- */
+  @media screen and (max-width: 768px) {
+
+    #toc.toc2 {
+      position: static !important;
+      width: 100% !important;
+      min-width: 100% !important;
+      max-width: 100% !important;
+      height: auto !important;
+    }
+
+    body.toc2 {
+      padding-left: 0 !important;
+    }
+
+    #toc-resizer {
+      display: none;
+    }
+
+    /* Tableaux avec défilement horizontal */
+    table.tableblock {
+      display: block !important;
+      width: 100% !important;
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table.tableblock thead {
+      display: table-header-group !important;
+    }
+
+    table.tableblock tbody {
+      display: table-row-group !important;
+    }
+
+    table.tableblock tr {
+      display: table-row !important;
+    }
+
+    table.tableblock th,
+    table.tableblock td {
+      display: table-cell !important;
+      min-width: 120px;
+    }
+  }
+
+  /* --- 8. BADGES DE STATUT --- */
+  .badge-healthy {
+    color: #3FB950 !important;
+    background-color: rgba(46, 160, 67, 0.2) !important;
+    border: 1px solid rgba(63, 185, 80, 0.4);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-weight: bold;
+  }
+
+  .badge-error {
+    color: #FF7B72 !important;
+    background-color: rgba(248, 81, 73, 0.2) !important;
+    border: 1px solid rgba(255, 123, 114, 0.4);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-weight: bold;
+  }
+
+  /* --- 9. BOUTON COPIER --- */
+  .listingblock .content {
+    position: relative;
+  }
+
+  .copy-code-btn {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-family: sans-serif;
+    color: #E1E5ED;
+    background-color: rgba(91, 76, 125, 0.9);
+    border: 1px solid rgba(152, 120, 212, 0.35);
+    border-radius: 5px;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s ease, background-color 0.2s ease;
+    z-index: 10;
+  }
+
+  .listingblock .content:hover .copy-code-btn {
+    opacity: 1;
+  }
+
+  .copy-code-btn:hover {
+    background-color: #7159A5;
+  }
+
+  .copy-code-btn.copied {
+    background-color: #2F855A;
+    border-color: #48BB78;
+    opacity: 1;
+  }
+
+  /* --- 10. BOUTON RETOUR EN HAUT --- */
+  #back-to-top-btn {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    background: rgba(36, 41, 54, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(152, 120, 212, 0.4);
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2),
+                0 2px 6px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(16px) scale(0.95);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    z-index: 1000;
+  }
+
+  #back-to-top-btn.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+  }
+
+  #back-to-top-btn:hover {
+    background: #66518F;
+    border-color: #9878D4;
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 12px 28px rgba(120, 95, 175, 0.2);
+  }
+
+  #back-to-top-btn:active {
+    transform: translateY(-1px) scale(0.98);
+  }
+
+  #back-to-top-btn svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    fill: none;
+    transition: transform 0.25s ease;
+  }
+
+  #back-to-top-btn:hover svg {
+    transform: translateY(-2px);
+  }
+
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+
+    const sideToc = document.getElementById("toc");
+    const content = document.getElementById("content");
+    const scrollCallBackButtonRange = 4000;
+
+    // 1. Duplication du sommaire en haut du contenu principal
+    if (sideToc && content) {
+
+      const topToc = sideToc.cloneNode(true);
+
+      topToc.id = "top-toc";
+      topToc.className = "toc";
+      topToc.style.marginBottom = "2em";
+      topToc.style.padding = "1.2em";
+      topToc.style.border = "1px solid var(--border-default)";
+      topToc.style.borderRadius = "6px";
+      topToc.style.backgroundColor = "var(--bg-surface)";
+
+      content.insertBefore(topToc, content.firstChild);
+    }
+
+    // 2. Redimensionnement interactif du sommaire
+    if (sideToc) {
+
+      const savedWidth = localStorage.getItem("adoc-nav-width");
+
+      if (savedWidth) {
+        document.documentElement.style.setProperty(
+          "--nav-width",
+          savedWidth
+        );
+      }
+
+      const resizer = document.createElement("div");
+
+      resizer.id = "toc-resizer";
+      resizer.title = "Cliquer et glisser pour redimensionner le sommaire";
+
+      document.body.appendChild(resizer);
+
+      let isResizing = false;
+
+      resizer.addEventListener("mousedown", function (e) {
+
+        isResizing = true;
+
+        resizer.classList.add("resizing");
+
+        document.body.style.cursor = "col-resize";
+        document.body.style.userSelect = "none";
+
+        e.preventDefault();
+      });
+
+      document.addEventListener("mousemove", function (e) {
+
+        if (!isResizing) return;
+
+        let newWidthPercent =
+          (e.clientX / window.innerWidth) * 100;
+
+        newWidthPercent = Math.max(
+          10,
+          Math.min(50, newWidthPercent)
+        );
+
+        document.documentElement.style.setProperty(
+          "--nav-width",
+          newWidthPercent.toFixed(2)
+        );
+      });
+
+      document.addEventListener("mouseup", function () {
+
+        if (!isResizing) return;
+
+        isResizing = false;
+
+        resizer.classList.remove("resizing");
+
+        document.body.style.cursor = "";
+        document.body.style.userSelect = "";
+
+        const currentWidth = getComputedStyle(
+          document.documentElement
+        ).getPropertyValue("--nav-width").trim();
+
+        localStorage.setItem(
+          "adoc-nav-width",
+          currentWidth
+        );
+      });
+    }
+
+    // 3. Bouton Copier sur chaque bloc de code
+    document.querySelectorAll(".listingblock .content").forEach(
+      function (block) {
+
+        const codeEl =
+          block.querySelector("pre code") ||
+          block.querySelector("pre");
+
+        if (!codeEl) return;
+
+        const btn = document.createElement("button");
+
+        btn.className = "copy-code-btn";
+        btn.type = "button";
+        btn.textContent = "Copier";
+
+        btn.addEventListener("click", function () {
+
+          navigator.clipboard.writeText(codeEl.innerText).then(
+            function () {
+
+              btn.textContent = "Copié !";
+              btn.classList.add("copied");
+
+              setTimeout(function () {
+
+                btn.textContent = "Copier";
+                btn.classList.remove("copied");
+
+              }, 2000);
+            }
+          );
+        });
+
+        block.appendChild(btn);
+      }
+    );
+
+    // 4. Bouton flottant pour remonter en haut de page
+    const backToTopBtn = document.createElement("button");
+
+    backToTopBtn.id = "back-to-top-btn";
+    backToTopBtn.type = "button";
+    backToTopBtn.title = "Remonter en haut de la page";
+    backToTopBtn.innerHTML = "&#8593;";
+
+    document.body.appendChild(backToTopBtn);
+
+    window.addEventListener("scroll", function () {
+
+      if (window.scrollY > scrollCallBackButtonRange) {
+        backToTopBtn.classList.add("visible");
+      } else {
+        backToTopBtn.classList.remove("visible");
+      }
+    });
+
+    backToTopBtn.addEventListener("click", function () {
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    });
+
+  });
+</script>

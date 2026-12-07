@@ -1,14 +1,14 @@
 cat << EOF >> /etc/config/network
 config interface 'BESTTIC'
-        option public_key 'tyW15NewsaBn7dQYjmc9t4nHhxezIBEf36ZBzvPNkiI='
-        option private_key 'kIfjNan9wlv09u6Ph/H9mat0Bdr7yLBMGh3akZ+QLXg='
+        option public_key 'ZHadKvvlkuF2+6GeeNj5K0u1OL41v3vi4nuypAKY8g0='
+        option private_key 'oAoHNupVKXaeb9q28pIMuy8ko5TjGfFruGzqQCkGVn4='
         option listen_port '51821'
         option proto 'wireguard'
         list addresses '10.200.1.2/24'
         option disabled '0'
 
 config wireguard_BESTTIC 'Server'
-        option endpoint_host '192.168.10.1'
+        option endpoint_host '31.43.187.205'
         option endpoint_port '51821'
         option public_key 'zUjU7aWyZLwl5Zl5a9vPd+s8Vi1yMsdNSKEWk3rOnhU='
         list allowed_ips ''

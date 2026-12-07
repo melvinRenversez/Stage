@@ -1,0 +1,12 @@
+[Interface]
+PrivateKey = IDiclhhH/ZJa7oEcQB6UIClEJOP/OIxqN6BKODY/cms=
+Address = 10.200.0.2/32
+
+[Peer]
+PublicKey = ZTdnZRDAKlzDWHhLcYZwnzIDpZRxNaos9kQoUQRfhzY=
+AllowedIPs = 10.200.0.0/24, 10.200.1.0/24
+Endpoint = 31.43.187.205:51820
+PersistentKeepalive = 25
+*
+
+i2t9CExXYReVyLxrrrLa92XPywYQaV4NF4fOu1bGPDs=
