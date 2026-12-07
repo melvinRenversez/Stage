@@ -2,7 +2,7 @@
 @REM
 @REM  BESTTIC - WireGuard Installer
 @REM
-@REM  Copyright (c) 2026 [Prenom NOM]. All rights reserved.
+@REM  Copyright (c) 2026 Melvin Renversez. All rights reserved.
 @REM
 @REM  Author      : Melvin Renversez
 @REM  Organization: BESTTIC
