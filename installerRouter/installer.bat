@@ -262,6 +262,7 @@ echo     KEEPALIVE           :  %KEEPALIVE%
 echo     LIST_ALLOWED_IPS    :  %LIST_ALLOWED_IPS%
 echo     SERVER_PUBLIC_KEY   :  %SERVER_PUBLIC_KEY%
 echo     CLIENT_GROUP_NAME   :  %CLIENT_GROUP_NAME%
+echo     SERVER_SSH_IP       :  %SERVER_SSH_IP%
 echo.
 call :LINE
 echo.
@@ -660,7 +661,6 @@ echo config wireguard_BESTTIC 'Server'
 echo         option endpoint_host '%SERVER_IP%'
 echo         option endpoint_port '%SERVER_PORT%'
 echo         option public_key '%SERVER_PUBLIC_KEY%'
-echo         list allowed_ips '%LIST_ALLOWED_IP%'
 echo         option route_allowed_ips '%ROUTE_ALLOWED_IPS%'
 echo         option persistent_keepalive '%KEEPALIVE%'
 echo         list allowed_ips '%SERVER_WG_IP%'
@@ -847,7 +847,7 @@ echo  root de votre server ci-dessous.
 echo.
 call :LINE
 echo.
-ssh root@%SERVER_IP% "sh -s" < ".\scripts\conf.server.sh" > nul 2>&1
+ssh root@%SERVER_SSH_IP% "sh -s" < ".\scripts\conf.server.sh" > nul 2>&1
 
 if errorlevel 1 (
     echo.
