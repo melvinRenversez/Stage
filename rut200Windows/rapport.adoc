@@ -15,7 +15,9 @@ v1.0, 23-11-2026
 
 WARNING: L'adresse IP publique présentée dans cette documentation est fictive et utilisée uniquement à titre d'exemple. Elle ne correspond pas à l'adresse réelle du serveur.
 
-== Télécharger et installer WireGuard
+== Configurer Wireguard sur ``Windows``
+
+=== Télécharger et installer WireGuard
 
 Télécharger le fichier `.exe` à partir de cette URL : https://download.wireguard.com/windows-client/wireguard-installer.exe[WireGuard].
 
@@ -23,13 +25,13 @@ Une fois l'installation terminée, vous obtiendrez cette interface :
 
 image::image.png[]
 
-== Créer un nouveau tunnel
+=== Créer un nouveau tunnel
 
 Depuis cette interface, créer une nouvelle connexion en cliquant sur `Ajouter un tunnel`, puis sur ``Ajouter un tunnel vide``.
 
 image::image-1.png[]
 
-== Nommer le tunnel
+=== Nommer le tunnel
 
 Donner un nom à cette connexion, par exemple `BESTTIC`.
 
@@ -37,19 +39,19 @@ image::image-2.png[]
 
 NOTE: Retenez votre clef publique, qui est ici : `8J1xAFxZAVSCDzvCzLGc8MDbIPHRcHuldNviSPiyQyQ=`.
 
-== Accéder à l'interface du serveur WireGuard
+=== Accéder à l'interface du serveur WireGuard
 
 Sur le serveur WireGuard, accéder à l'interface d'administration de WireGuard.
 
 image::image-3.png[]
 
-== Modifier l'instance WireGuard
+=== Modifier l'instance WireGuard
 
 Une fois dans l'interface WireGuard, modifier l'instance `WG_ADMIN`.
 
 image::image-4.png[]
 
-== Ajouter un utilisateur
+=== Ajouter un utilisateur
 
 En bas de la page, saisir le nom de votre utilisateur, qui est ici `Demo`, puis cliquer sur `Add`, à droite.
 
@@ -57,7 +59,7 @@ image::image-5.png[]
 
 NOTE: Retenez la clef publique de votre instance, qui est ici : `ZTdnZRDAKlzDWHhLcYZwnzIDpZRxNaos9kQoUQRfhzY=`.
 
-== Configurer le nouvel utilisateur
+=== Configurer le nouvel utilisateur
 
 Une fois l'utilisateur ajouté, renseigner la clef publique générée précédemment (`8J1xAFxZAVSCDzvCzLGc8MDbIPHRcHuldNviSPiyQyQ=`) dans le champ correspondant. Cocher ensuite `Route allowed IPs`, puis enregistrer les modifications en cliquant sur `Save & Apply`.
 
@@ -67,11 +69,11 @@ image::image-6.png[]
 
 NOTE: Retenez la valeur `Allowed IPs` générée lors de l'ajout de l'utilisateur. Dans cet exemple, il s'agit de `10.200.0.3/32`.
 
-== Configurer le tunnel sous Windows
+=== Configurer le tunnel sous Windows
 
-Une fois cette opération terminée, retourner dans le client WireGuard sous Windows.
+Une fois cette opération terminée, retournez dans le client WireGuard sous Windows.
 
-Ajouter les éléments suivants à la zone de texte de votre tunnel :
+Ajoutez les éléments suivants dans la zone de configuration de votre tunnel :
 
 [source,yaml]
 ----
@@ -84,30 +86,163 @@ Endpoint = 203.0.113.10:51820
 PersistentKeepalive = 25
 ----
 
-`PublicKey` : renseigner la clef publique de votre instance WireGuard, précédemment récupérée sur le serveur WireGuard.
+`Address` : Adresse IP attribuée au PC Windows dans le tunnel WireGuard. Le PC sera ainsi accessible via l'adresse `10.200.0.3`.
 
-`AllowedIPs` : indiquer l'ensemble des réseaux auxquels votre client doit avoir accès. Dans cet exemple, le client peut accéder aux machines du réseau `10.200.0.0/24` (réseau d'administration), ainsi qu'à celles du réseau `10.200.1.0/24` (réseau des clients et des routeurs).
+`PublicKey` : Renseigner la clef publique de votre instance WireGuard, précédemment récupérée sur le serveur.
 
-`Endpoint` : indiquer l'adresse IP publique de votre serveur, ainsi que le port ouvert pour votre instance. Ces informations sont disponibles dans les paramètres avancés de votre instance.
+`AllowedIPs` : Définir les réseaux auxquels votre client doit avoir accès. Dans cet exemple, le client peut accéder aux machines du réseau `10.200.0.0/24` (réseau d'administration), ainsi qu'à celles du réseau `10.200.1.0/24` (réseau des clients et des routeurs).
 
-`PersistentKeepalive` : définir l'intervalle, en secondes, entre les messages de maintien de connexion envoyés au serveur.
+`Endpoint` : Indiquer l'adresse IP publique de votre serveur ainsi que le port utilisé par votre instance WireGuard. Ces informations sont disponibles dans les paramètres avancés de votre instance.
+
+`PersistentKeepalive` : Définir l'intervalle, en secondes, entre les messages de maintien de connexion envoyés au serveur.
 
 image::image-7.png[]
 
-== Activer le tunnel
+- `Interface` : Contient les paramètres de configuration du PC Windows, notamment son adresse IP et sa clef privée.
+- `Peer` : Contient les paramètres de connexion au serveur WireGuard, notamment sa clef publique, son adresse et les réseaux accessibles.
+
+
+=== Activer le tunnel
 
 Enregistrer votre configuration, puis l'activer à l'aide du bouton `Activer`.
 
 image::image-8.png[]
 
-== Vérifier l'établissement de la connexion
+=== Vérifier l'établissement de la connexion
 
 Après quelques secondes, les champs `Dernier établissement d'une liaison` et `Transfert` devraient afficher des informations actualisées, indiquant que la connexion est établie.
 
 image::image-9.png[]
 
-== Tester la connectivité
+=== Tester la connectivité
 
 Pour vérifier que la connexion fonctionne, vous pouvez envoyer une requête ping à votre passerelle, dont l'adresse est ici `10.200.0.1`.
 
 image::image-10.png[]
+
+== Configurer un routeur `Teltonika`
+
+WARNING: Pour utiliser le script de configuration, vous devez être connecté au réseau local du routeur que vous souhaitez configurer et disposer d'une connexion WireGuard au réseau ADMIN.
+
+
+=== Présentation du script
+
+Le script `BESTTIC - WireGuard Installer` permet d'automatiser la configuration d'un routeur Teltonika.
+
+Il accompagne l'utilisateur tout au long du processus de configuration, depuis la vérification des paramètres initiaux jusqu'à l'envoi des configurations sur les routeurs.
+
+Les différentes opérations sont exécutées automatiquement à partir des informations renseignées par l'utilisateur et des paramètres définis dans le fichier `.env`.
+
+=== Préparation de l'installation
+
+Avant de lancer le script, vérifier les éléments suivants :
+
+* Disposer du fichier `.env` contenant les paramètres nécessaires à la configuration WireGuard.
+* Être connecté au réseau local du routeur à configurer.
+* Disposer d'une connexion WireGuard au réseau ADMIN.
+* Disposer des identifiants SSH `root` du routeur local et du serveur WireGuard.
+
+Le script utilise également les outils suivants :
+
+* `PowerShell` : validation des adresses IP et conversion des fins de ligne.
+* `WireGuard` : génération des clefs cryptographiques.
+* `SSH` : transmission des scripts de configuration aux routeurs.
+
+=== Organisation des fichiers
+
+Le script utilise l'organisation suivante :
+
+[source,text]
+----
+installerRouter/
+├── installer.bat
+├── .env
+└── scripts/
+    ├── conf.client.sh
+    └── conf.server.sh
+----
+
+`installer.bat` : Script principal qui orchestre les différentes étapes de l'installation.
+
+`.env` : Fichier contenant les paramètres de configuration du serveur WireGuard.
+
+`conf.client.sh` : Script généré pour configurer le routeur client.
+
+`conf.server.sh` : Script généré pour ajouter le routeur à l'instance WireGuard du serveur.
+
+=== Déroulement de l'installation
+
+Le processus d'installation est divisé en plusieurs étapes.
+
+==== Vérification du fichier `.env`
+
+Le script affiche les paramètres contenus dans le fichier `.env` et demande à l'utilisateur de confirmer leur validité avant de poursuivre.
+
+==== Configuration de l'adresse IP locale
+
+Saisir l'adresse IP locale du routeur à configurer.
+
+Par défaut, la valeur proposée est `192.168.1.1`.
+
+==== Configuration de l'adresse IP WireGuard
+
+Saisir l'adresse IP qui sera attribuée au routeur dans le réseau WireGuard.
+
+Le script vérifie que l'adresse saisie est une adresse IPv4 valide et contrôle son appartenance au sous-réseau autorisé.
+
+Si l'adresse ne fait pas partie du sous-réseau défini, un avertissement est affiché et une confirmation est demandée.
+
+==== Définition du nom du routeur
+
+Saisir le nom qui sera attribué au routeur.
+
+Ce nom doit contenir entre 1 et 8 caractères et ne doit pas être composé d'espaces.
+
+==== Définition de la description
+
+Saisir une description permettant d'identifier le routeur.
+
+Ce champ est facultatif.
+
+==== Vérification des paramètres
+
+Le script affiche un récapitulatif des paramètres saisis.
+
+L'utilisateur doit confirmer les informations avant de poursuivre la génération de la configuration.
+
+==== Génération des clefs WireGuard
+
+Le script génère automatiquement une paire de clefs WireGuard pour le client :
+
+* Une clef privée, utilisée pour identifier le client.
+* Une clef publique, utilisée pour déclarer le client sur le serveur WireGuard.
+
+==== Génération du script client
+
+Le script génère automatiquement le fichier `conf.client.sh`.
+
+Ce fichier contient les commandes nécessaires à la configuration de l'interface WireGuard sur le routeur client, ainsi que la configuration de la zone de pare-feu associée.
+
+==== Génération du script serveur
+
+Le script génère automatiquement le fichier `conf.server.sh`.
+
+Ce fichier contient les commandes nécessaires à l'ajout du client dans l'instance WireGuard du serveur.
+
+==== Envoi de la configuration client
+
+Le script transmet le fichier `conf.client.sh` au routeur local à l'aide d'une connexion SSH.
+
+L'utilisateur doit renseigner le mot de passe `root` du routeur pour autoriser l'opération.
+
+==== Envoi de la configuration serveur
+
+Le script transmet ensuite le fichier `conf.server.sh` au serveur WireGuard à l'aide d'une connexion SSH.
+
+L'utilisateur doit renseigner le mot de passe `root` du serveur pour autoriser l'opération.
+
+=== Fin de l'installation
+
+Une fois les opérations terminées, le script affiche un récapitulatif confirmant la génération et la transmission des fichiers de configuration.
+
+

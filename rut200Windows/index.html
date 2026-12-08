@@ -1062,17 +1062,44 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div id="toc" class="toc2">
 <div id="toctitle">Sommaire</div>
 <ul class="sectlevel1">
-<li><a href="#_télécharger_et_installer_wireguard">1. Télécharger et installer WireGuard</a></li>
-<li><a href="#_créer_un_nouveau_tunnel">2. Créer un nouveau tunnel</a></li>
-<li><a href="#_nommer_le_tunnel">3. Nommer le tunnel</a></li>
-<li><a href="#_accéder_à_linterface_du_serveur_wireguard">4. Accéder à l&#8217;interface du serveur WireGuard</a></li>
-<li><a href="#_modifier_linstance_wireguard">5. Modifier l&#8217;instance WireGuard</a></li>
-<li><a href="#_ajouter_un_utilisateur">6. Ajouter un utilisateur</a></li>
-<li><a href="#_configurer_le_nouvel_utilisateur">7. Configurer le nouvel utilisateur</a></li>
-<li><a href="#_configurer_le_tunnel_sous_windows">8. Configurer le tunnel sous Windows</a></li>
-<li><a href="#_activer_le_tunnel">9. Activer le tunnel</a></li>
-<li><a href="#_vérifier_létablissement_de_la_connexion">10. Vérifier l&#8217;établissement de la connexion</a></li>
-<li><a href="#_tester_la_connectivité">11. Tester la connectivité</a></li>
+<li><a href="#_configurer_wireguard_sur_windows">1. Configurer Wireguard sur <code>Windows</code></a>
+<ul class="sectlevel2">
+<li><a href="#_télécharger_et_installer_wireguard">1.1. Télécharger et installer WireGuard</a></li>
+<li><a href="#_créer_un_nouveau_tunnel">1.2. Créer un nouveau tunnel</a></li>
+<li><a href="#_nommer_le_tunnel">1.3. Nommer le tunnel</a></li>
+<li><a href="#_accéder_à_linterface_du_serveur_wireguard">1.4. Accéder à l&#8217;interface du serveur WireGuard</a></li>
+<li><a href="#_modifier_linstance_wireguard">1.5. Modifier l&#8217;instance WireGuard</a></li>
+<li><a href="#_ajouter_un_utilisateur">1.6. Ajouter un utilisateur</a></li>
+<li><a href="#_configurer_le_nouvel_utilisateur">1.7. Configurer le nouvel utilisateur</a></li>
+<li><a href="#_configurer_le_tunnel_sous_windows">1.8. Configurer le tunnel sous Windows</a></li>
+<li><a href="#_activer_le_tunnel">1.9. Activer le tunnel</a></li>
+<li><a href="#_vérifier_létablissement_de_la_connexion">1.10. Vérifier l&#8217;établissement de la connexion</a></li>
+<li><a href="#_tester_la_connectivité">1.11. Tester la connectivité</a></li>
+</ul>
+</li>
+<li><a href="#_configurer_un_routeur_teltonika">2. Configurer un routeur <code>Teltonika</code></a>
+<ul class="sectlevel2">
+<li><a href="#_présentation_du_script">2.1. Présentation du script</a></li>
+<li><a href="#_préparation_de_linstallation">2.2. Préparation de l&#8217;installation</a></li>
+<li><a href="#_organisation_des_fichiers">2.3. Organisation des fichiers</a></li>
+<li><a href="#_déroulement_de_linstallation">2.4. Déroulement de l&#8217;installation</a>
+<ul class="sectlevel3">
+<li><a href="#_vérification_du_fichier_env">2.4.1. Vérification du fichier <code>.env</code></a></li>
+<li><a href="#_configuration_de_ladresse_ip_locale">2.4.2. Configuration de l&#8217;adresse IP locale</a></li>
+<li><a href="#_configuration_de_ladresse_ip_wireguard">2.4.3. Configuration de l&#8217;adresse IP WireGuard</a></li>
+<li><a href="#_définition_du_nom_du_routeur">2.4.4. Définition du nom du routeur</a></li>
+<li><a href="#_définition_de_la_description">2.4.5. Définition de la description</a></li>
+<li><a href="#_vérification_des_paramètres">2.4.6. Vérification des paramètres</a></li>
+<li><a href="#_génération_des_clefs_wireguard">2.4.7. Génération des clefs WireGuard</a></li>
+<li><a href="#_génération_du_script_client">2.4.8. Génération du script client</a></li>
+<li><a href="#_génération_du_script_serveur">2.4.9. Génération du script serveur</a></li>
+<li><a href="#_envoi_de_la_configuration_client">2.4.10. Envoi de la configuration client</a></li>
+<li><a href="#_envoi_de_la_configuration_serveur">2.4.11. Envoi de la configuration serveur</a></li>
+</ul>
+</li>
+<li><a href="#_fin_de_linstallation">2.5. Fin de l&#8217;installation</a></li>
+</ul>
+</li>
 </ul>
 </div>
 </div>
@@ -1094,8 +1121,10 @@ L&#8217;adresse IP publique présentée dans cette documentation est fictive et 
 </div>
 </div>
 <div class="sect1">
-<h2 id="_télécharger_et_installer_wireguard">1. Télécharger et installer WireGuard</h2>
+<h2 id="_configurer_wireguard_sur_windows">1. Configurer Wireguard sur <code>Windows</code></h2>
 <div class="sectionbody">
+<div class="sect2">
+<h3 id="_télécharger_et_installer_wireguard">1.1. Télécharger et installer WireGuard</h3>
 <div class="paragraph">
 <p>Télécharger le fichier <code>.exe</code> à partir de cette URL : <a href="https://download.wireguard.com/windows-client/wireguard-installer.exe">WireGuard</a>.</p>
 </div>
@@ -1108,10 +1137,8 @@ L&#8217;adresse IP publique présentée dans cette documentation est fictive et 
 </div>
 </div>
 </div>
-</div>
-<div class="sect1">
-<h2 id="_créer_un_nouveau_tunnel">2. Créer un nouveau tunnel</h2>
-<div class="sectionbody">
+<div class="sect2">
+<h3 id="_créer_un_nouveau_tunnel">1.2. Créer un nouveau tunnel</h3>
 <div class="paragraph">
 <p>Depuis cette interface, créer une nouvelle connexion en cliquant sur <code>Ajouter un tunnel</code>, puis sur <code>Ajouter un tunnel vide</code>.</p>
 </div>
@@ -1121,10 +1148,8 @@ L&#8217;adresse IP publique présentée dans cette documentation est fictive et 
 </div>
 </div>
 </div>
-</div>
-<div class="sect1">
-<h2 id="_nommer_le_tunnel">3. Nommer le tunnel</h2>
-<div class="sectionbody">
+<div class="sect2">
+<h3 id="_nommer_le_tunnel">1.3. Nommer le tunnel</h3>
 <div class="paragraph">
 <p>Donner un nom à cette connexion, par exemple <code>BESTTIC</code>.</p>
 </div>
@@ -1146,10 +1171,8 @@ Retenez votre clef publique, qui est ici : <code>8J1xAFxZAVSCDzvCzLGc8MDbIPHRcHu
 </table>
 </div>
 </div>
-</div>
-<div class="sect1">
-<h2 id="_accéder_à_linterface_du_serveur_wireguard">4. Accéder à l&#8217;interface du serveur WireGuard</h2>
-<div class="sectionbody">
+<div class="sect2">
+<h3 id="_accéder_à_linterface_du_serveur_wireguard">1.4. Accéder à l&#8217;interface du serveur WireGuard</h3>
 <div class="paragraph">
 <p>Sur le serveur WireGuard, accéder à l&#8217;interface d&#8217;administration de WireGuard.</p>
 </div>
@@ -1159,10 +1182,8 @@ Retenez votre clef publique, qui est ici : <code>8J1xAFxZAVSCDzvCzLGc8MDbIPHRcHu
 </div>
 </div>
 </div>
-</div>
-<div class="sect1">
-<h2 id="_modifier_linstance_wireguard">5. Modifier l&#8217;instance WireGuard</h2>
-<div class="sectionbody">
+<div class="sect2">
+<h3 id="_modifier_linstance_wireguard">1.5. Modifier l&#8217;instance WireGuard</h3>
 <div class="paragraph">
 <p>Une fois dans l&#8217;interface WireGuard, modifier l&#8217;instance <code>WG_ADMIN</code>.</p>
 </div>
@@ -1172,10 +1193,8 @@ Retenez votre clef publique, qui est ici : <code>8J1xAFxZAVSCDzvCzLGc8MDbIPHRcHu
 </div>
 </div>
 </div>
-</div>
-<div class="sect1">
-<h2 id="_ajouter_un_utilisateur">6. Ajouter un utilisateur</h2>
-<div class="sectionbody">
+<div class="sect2">
+<h3 id="_ajouter_un_utilisateur">1.6. Ajouter un utilisateur</h3>
 <div class="paragraph">
 <p>En bas de la page, saisir le nom de votre utilisateur, qui est ici <code>Demo</code>, puis cliquer sur <code>Add</code>, à droite.</p>
 </div>
@@ -1197,10 +1216,8 @@ Retenez la clef publique de votre instance, qui est ici : <code>ZTdnZRDAKlzDWHhL
 </table>
 </div>
 </div>
-</div>
-<div class="sect1">
-<h2 id="_configurer_le_nouvel_utilisateur">7. Configurer le nouvel utilisateur</h2>
-<div class="sectionbody">
+<div class="sect2">
+<h3 id="_configurer_le_nouvel_utilisateur">1.7. Configurer le nouvel utilisateur</h3>
 <div class="paragraph">
 <p>Une fois l&#8217;utilisateur ajouté, renseigner la clef publique générée précédemment (<code>8J1xAFxZAVSCDzvCzLGc8MDbIPHRcHuldNviSPiyQyQ=</code>) dans le champ correspondant. Cocher ensuite <code>Route allowed IPs</code>, puis enregistrer les modifications en cliquant sur <code>Save &amp; Apply</code>.</p>
 </div>
@@ -1225,15 +1242,13 @@ Retenez la valeur <code>Allowed IPs</code> générée lors de l&#8217;ajout de l
 </table>
 </div>
 </div>
-</div>
-<div class="sect1">
-<h2 id="_configurer_le_tunnel_sous_windows">8. Configurer le tunnel sous Windows</h2>
-<div class="sectionbody">
+<div class="sect2">
+<h3 id="_configurer_le_tunnel_sous_windows">1.8. Configurer le tunnel sous Windows</h3>
 <div class="paragraph">
-<p>Une fois cette opération terminée, retourner dans le client WireGuard sous Windows.</p>
+<p>Une fois cette opération terminée, retournez dans le client WireGuard sous Windows.</p>
 </div>
 <div class="paragraph">
-<p>Ajouter les éléments suivants à la zone de texte de votre tunnel :</p>
+<p>Ajoutez les éléments suivants dans la zone de configuration de votre tunnel :</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -1247,27 +1262,38 @@ PersistentKeepalive = 25</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p><code>PublicKey</code> : renseigner la clef publique de votre instance WireGuard, précédemment récupérée sur le serveur WireGuard.</p>
+<p><code>Address</code> : Adresse IP attribuée au PC Windows dans le tunnel WireGuard. Le PC sera ainsi accessible via l&#8217;adresse <code>10.200.0.3</code>.</p>
 </div>
 <div class="paragraph">
-<p><code>AllowedIPs</code> : indiquer l&#8217;ensemble des réseaux auxquels votre client doit avoir accès. Dans cet exemple, le client peut accéder aux machines du réseau <code>10.200.0.0/24</code> (réseau d&#8217;administration), ainsi qu&#8217;à celles du réseau <code>10.200.1.0/24</code> (réseau des clients et des routeurs).</p>
+<p><code>PublicKey</code> : Renseigner la clef publique de votre instance WireGuard, précédemment récupérée sur le serveur.</p>
 </div>
 <div class="paragraph">
-<p><code>Endpoint</code> : indiquer l&#8217;adresse IP publique de votre serveur, ainsi que le port ouvert pour votre instance. Ces informations sont disponibles dans les paramètres avancés de votre instance.</p>
+<p><code>AllowedIPs</code> : Définir les réseaux auxquels votre client doit avoir accès. Dans cet exemple, le client peut accéder aux machines du réseau <code>10.200.0.0/24</code> (réseau d&#8217;administration), ainsi qu&#8217;à celles du réseau <code>10.200.1.0/24</code> (réseau des clients et des routeurs).</p>
 </div>
 <div class="paragraph">
-<p><code>PersistentKeepalive</code> : définir l&#8217;intervalle, en secondes, entre les messages de maintien de connexion envoyés au serveur.</p>
+<p><code>Endpoint</code> : Indiquer l&#8217;adresse IP publique de votre serveur ainsi que le port utilisé par votre instance WireGuard. Ces informations sont disponibles dans les paramètres avancés de votre instance.</p>
+</div>
+<div class="paragraph">
+<p><code>PersistentKeepalive</code> : Définir l&#8217;intervalle, en secondes, entre les messages de maintien de connexion envoyés au serveur.</p>
 </div>
 <div class="imageblock">
 <div class="content">
 <img src="images/image-7.png" alt="image 7">
 </div>
 </div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>Interface</code> : Contient les paramètres de configuration du PC Windows, notamment son adresse IP et sa clef privée.</p>
+</li>
+<li>
+<p><code>Peer</code> : Contient les paramètres de connexion au serveur WireGuard, notamment sa clef publique, son adresse et les réseaux accessibles.</p>
+</li>
+</ul>
 </div>
 </div>
-<div class="sect1">
-<h2 id="_activer_le_tunnel">9. Activer le tunnel</h2>
-<div class="sectionbody">
+<div class="sect2">
+<h3 id="_activer_le_tunnel">1.9. Activer le tunnel</h3>
 <div class="paragraph">
 <p>Enregistrer votre configuration, puis l&#8217;activer à l&#8217;aide du bouton <code>Activer</code>.</p>
 </div>
@@ -1277,10 +1303,8 @@ PersistentKeepalive = 25</code></pre>
 </div>
 </div>
 </div>
-</div>
-<div class="sect1">
-<h2 id="_vérifier_létablissement_de_la_connexion">10. Vérifier l&#8217;établissement de la connexion</h2>
-<div class="sectionbody">
+<div class="sect2">
+<h3 id="_vérifier_létablissement_de_la_connexion">1.10. Vérifier l&#8217;établissement de la connexion</h3>
 <div class="paragraph">
 <p>Après quelques secondes, les champs <code>Dernier établissement d&#8217;une liaison</code> et <code>Transfert</code> devraient afficher des informations actualisées, indiquant que la connexion est établie.</p>
 </div>
@@ -1290,10 +1314,8 @@ PersistentKeepalive = 25</code></pre>
 </div>
 </div>
 </div>
-</div>
-<div class="sect1">
-<h2 id="_tester_la_connectivité">11. Tester la connectivité</h2>
-<div class="sectionbody">
+<div class="sect2">
+<h3 id="_tester_la_connectivité">1.11. Tester la connectivité</h3>
 <div class="paragraph">
 <p>Pour vérifier que la connexion fonctionne, vous pouvez envoyer une requête ping à votre passerelle, dont l&#8217;adresse est ici <code>10.200.0.1</code>.</p>
 </div>
@@ -1305,10 +1327,224 @@ PersistentKeepalive = 25</code></pre>
 </div>
 </div>
 </div>
+<div class="sect1">
+<h2 id="_configurer_un_routeur_teltonika">2. Configurer un routeur <code>Teltonika</code></h2>
+<div class="sectionbody">
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+Pour utiliser le script de configuration, vous devez être connecté au réseau local du routeur que vous souhaitez configurer et disposer d&#8217;une connexion WireGuard au réseau ADMIN.
+</td>
+</tr>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_présentation_du_script">2.1. Présentation du script</h3>
+<div class="paragraph">
+<p>Le script <code>BESTTIC - WireGuard Installer</code> permet d&#8217;automatiser la configuration d&#8217;un routeur Teltonika.</p>
+</div>
+<div class="paragraph">
+<p>Il accompagne l&#8217;utilisateur tout au long du processus de configuration, depuis la vérification des paramètres initiaux jusqu&#8217;à l&#8217;envoi des configurations sur les routeurs.</p>
+</div>
+<div class="paragraph">
+<p>Les différentes opérations sont exécutées automatiquement à partir des informations renseignées par l&#8217;utilisateur et des paramètres définis dans le fichier <code>.env</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_préparation_de_linstallation">2.2. Préparation de l&#8217;installation</h3>
+<div class="paragraph">
+<p>Avant de lancer le script, vérifier les éléments suivants :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Disposer du fichier <code>.env</code> contenant les paramètres nécessaires à la configuration WireGuard.</p>
+</li>
+<li>
+<p>Être connecté au réseau local du routeur à configurer.</p>
+</li>
+<li>
+<p>Disposer d&#8217;une connexion WireGuard au réseau ADMIN.</p>
+</li>
+<li>
+<p>Disposer des identifiants SSH <code>root</code> du routeur local et du serveur WireGuard.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Le script utilise également les outils suivants :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>PowerShell</code> : validation des adresses IP et conversion des fins de ligne.</p>
+</li>
+<li>
+<p><code>WireGuard</code> : génération des clefs cryptographiques.</p>
+</li>
+<li>
+<p><code>SSH</code> : transmission des scripts de configuration aux routeurs.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_organisation_des_fichiers">2.3. Organisation des fichiers</h3>
+<div class="paragraph">
+<p>Le script utilise l&#8217;organisation suivante :</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">installerRouter/
+├── installer.bat
+├── .env
+└── scripts/
+    ├── conf.client.sh
+    └── conf.server.sh</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>installer.bat</code> : Script principal qui orchestre les différentes étapes de l&#8217;installation.</p>
+</div>
+<div class="paragraph">
+<p><code>.env</code> : Fichier contenant les paramètres de configuration du serveur WireGuard.</p>
+</div>
+<div class="paragraph">
+<p><code>conf.client.sh</code> : Script généré pour configurer le routeur client.</p>
+</div>
+<div class="paragraph">
+<p><code>conf.server.sh</code> : Script généré pour ajouter le routeur à l&#8217;instance WireGuard du serveur.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_déroulement_de_linstallation">2.4. Déroulement de l&#8217;installation</h3>
+<div class="paragraph">
+<p>Le processus d&#8217;installation est divisé en plusieurs étapes.</p>
+</div>
+<div class="sect3">
+<h4 id="_vérification_du_fichier_env">2.4.1. Vérification du fichier <code>.env</code></h4>
+<div class="paragraph">
+<p>Le script affiche les paramètres contenus dans le fichier <code>.env</code> et demande à l&#8217;utilisateur de confirmer leur validité avant de poursuivre.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_configuration_de_ladresse_ip_locale">2.4.2. Configuration de l&#8217;adresse IP locale</h4>
+<div class="paragraph">
+<p>Saisir l&#8217;adresse IP locale du routeur à configurer.</p>
+</div>
+<div class="paragraph">
+<p>Par défaut, la valeur proposée est <code>192.168.1.1</code>.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_configuration_de_ladresse_ip_wireguard">2.4.3. Configuration de l&#8217;adresse IP WireGuard</h4>
+<div class="paragraph">
+<p>Saisir l&#8217;adresse IP qui sera attribuée au routeur dans le réseau WireGuard.</p>
+</div>
+<div class="paragraph">
+<p>Le script vérifie que l&#8217;adresse saisie est une adresse IPv4 valide et contrôle son appartenance au sous-réseau autorisé.</p>
+</div>
+<div class="paragraph">
+<p>Si l&#8217;adresse ne fait pas partie du sous-réseau défini, un avertissement est affiché et une confirmation est demandée.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_définition_du_nom_du_routeur">2.4.4. Définition du nom du routeur</h4>
+<div class="paragraph">
+<p>Saisir le nom qui sera attribué au routeur.</p>
+</div>
+<div class="paragraph">
+<p>Ce nom doit contenir entre 1 et 8 caractères et ne doit pas être composé d&#8217;espaces.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_définition_de_la_description">2.4.5. Définition de la description</h4>
+<div class="paragraph">
+<p>Saisir une description permettant d&#8217;identifier le routeur.</p>
+</div>
+<div class="paragraph">
+<p>Ce champ est facultatif.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_vérification_des_paramètres">2.4.6. Vérification des paramètres</h4>
+<div class="paragraph">
+<p>Le script affiche un récapitulatif des paramètres saisis.</p>
+</div>
+<div class="paragraph">
+<p>L&#8217;utilisateur doit confirmer les informations avant de poursuivre la génération de la configuration.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_génération_des_clefs_wireguard">2.4.7. Génération des clefs WireGuard</h4>
+<div class="paragraph">
+<p>Le script génère automatiquement une paire de clefs WireGuard pour le client :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Une clef privée, utilisée pour identifier le client.</p>
+</li>
+<li>
+<p>Une clef publique, utilisée pour déclarer le client sur le serveur WireGuard.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_génération_du_script_client">2.4.8. Génération du script client</h4>
+<div class="paragraph">
+<p>Le script génère automatiquement le fichier <code>conf.client.sh</code>.</p>
+</div>
+<div class="paragraph">
+<p>Ce fichier contient les commandes nécessaires à la configuration de l&#8217;interface WireGuard sur le routeur client, ainsi que la configuration de la zone de pare-feu associée.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_génération_du_script_serveur">2.4.9. Génération du script serveur</h4>
+<div class="paragraph">
+<p>Le script génère automatiquement le fichier <code>conf.server.sh</code>.</p>
+</div>
+<div class="paragraph">
+<p>Ce fichier contient les commandes nécessaires à l&#8217;ajout du client dans l&#8217;instance WireGuard du serveur.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_envoi_de_la_configuration_client">2.4.10. Envoi de la configuration client</h4>
+<div class="paragraph">
+<p>Le script transmet le fichier <code>conf.client.sh</code> au routeur local à l&#8217;aide d&#8217;une connexion SSH.</p>
+</div>
+<div class="paragraph">
+<p>L&#8217;utilisateur doit renseigner le mot de passe <code>root</code> du routeur pour autoriser l&#8217;opération.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_envoi_de_la_configuration_serveur">2.4.11. Envoi de la configuration serveur</h4>
+<div class="paragraph">
+<p>Le script transmet ensuite le fichier <code>conf.server.sh</code> au serveur WireGuard à l&#8217;aide d&#8217;une connexion SSH.</p>
+</div>
+<div class="paragraph">
+<p>L&#8217;utilisateur doit renseigner le mot de passe <code>root</code> du serveur pour autoriser l&#8217;opération.</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_fin_de_linstallation">2.5. Fin de l&#8217;installation</h3>
+<div class="paragraph">
+<p>Une fois les opérations terminées, le script affiche un récapitulatif confirmant la génération et la transmission des fichiers de configuration.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
 <div id="footer">
 <div id="footer-text">
 Version 1.0<br>
-Last updated 2026-12-07 16:50:20 +0100
+Last updated 2026-12-08 14:07:13 +0100
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/highlight.min.js"></script>

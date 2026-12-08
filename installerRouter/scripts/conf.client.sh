@@ -1,7 +1,7 @@
 cat << EOF >> /etc/config/network
 config interface 'BESTTIC'
-        option public_key 'qG3rr0gJep6n72ifzg5R94t6Pa4pGfwxiEZGzl9o/zA='
-        option private_key '+F2Yw5SpBbe6onv/zJw664QOMSgAcphLoYG12/F1U3Q='
+        option public_key 'lAi0ftF1zhSBhU6BnD6OnF/9F6eGNRp/JDNaybzaMkM='
+        option private_key 'SFh8bcgnDFXnpc2cC/7Th/dYJLTTC1/3Gzzobj7jwk0='
         option listen_port '51821'
         option proto 'wireguard'
         list addresses '10.200.1.2/24'

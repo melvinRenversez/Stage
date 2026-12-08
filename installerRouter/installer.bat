@@ -78,36 +78,8 @@ rem ============================================================
 
 
 :VERIFY_IP
-setlocal EnableDelayedExpansion
-
-set "IP=%~1"
-
-echo(!IP!| findstr /r /x "[0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*" >nul
-if errorlevel 1 (
-    endlocal
-    exit /b 1
-)
-
-for /f "tokens=1-4 delims=." %%a in ("!IP!") do (
-    for %%v in (%%a %%b %%c %%d) do (
-        set "OCTET=%%v"
-
-        if not defined OCTET (
-            endlocal
-            exit /b 1
-        )
-
-        set /a VALUE=10!OCTET! %% 1000 2>nul
-
-        if !VALUE! GTR 255 (
-            endlocal
-            exit /b 1
-        )
-    )
-)
-
-endlocal
-exit /b 0
+powershell -NoProfile -Command "try { $ip = [System.Net.IPAddress]::Parse('%~1'); if ($ip.AddressFamily -eq 'InterNetwork' -and $ip.ToString() -eq '%~1') { exit 0 } else { exit 1 } } catch { exit 1 }" >nul 2>&1
+exit /b %errorlevel%
 
 
 
@@ -271,7 +243,7 @@ set "VALID_ENV="
 set /p "VALID_ENV=Votre validation [Y/N] : "
 
 if /i "%VALID_ENV%"=="Y" (
-    goto PAGE02
+    goto :PAGE02
 )else (
     echo  [!] Configuration refusee.
     call :TO
@@ -338,7 +310,7 @@ goto :PAGE03
 cls
 call :LOGO
 
-echo  [03 / 00]  CONFIGURATION DE L'ADRESSE IP WIREGUARD DU ROUTEUR
+echo  [03 / 11]  CONFIGURATION DE L'ADRESSE IP WIREGUARD DU ROUTEUR
 
 call :LINE
 echo.
@@ -394,6 +366,47 @@ if "%IP_CHECK_RESULT%"=="1" (
     set "CONFIRM_WG_IP=Y"
 )
 
+
+@REM  set /p "VERIFY_EXIST= Voulez vous verifiez si l'ip nest pas deja utilse [Y/N] :"
+
+
+@REM  echo TEMP = "%TEMP%"
+@REM  if exist "%TEMP%\" (
+@REM      echo Dossier TEMP trouve
+@REM  ) else (
+@REM      echo Dossier TEMP introuvable
+@REM  )
+
+@REM  if /i "%VERIFY_EXIST%"=="N" (
+@REM      goto :JUMP
+@REM  ) else (
+
+@REM      set "TEMP_FILE=./scripts/wg_allowed_ips.txt"
+
+@REM      ssh root@%SERVER_SSH_IP% "wg show WG_CLI allowed-ips" > %TEMP_FILE%
+
+
+@REM      for /f "tokens=1,2,*" %%A in (%TEMP_FILE%) do (
+@REM          for %%B in (%%C) do (
+@REM              for /f "tokens=1 delims=/" %%D in ("%%B") do (
+@REM                  echo %%D
+
+@REM                  if "%ROUTER_WG_IP%"=="%%D" (
+@REM                      echo Trouve
+@REM                  ) else (
+@REM                      echo Non trouve
+@REM                  )
+@REM              )
+@REM          )
+@REM      )
+
+@REM      del "%TEMP_FILE%" >nul 2>&1
+@REM  )
+
+@REM  pause
+
+@REM  :JUMP
+
 if /i "%CONFIRM_WG_IP%"=="Y" (
     goto :PAGE04
 )else (
@@ -415,7 +428,7 @@ if /i "%CONFIRM_WG_IP%"=="Y" (
 cls
 call :LOGO
 
-echo  [04 / 00]  CONFIGURATION DU NOM DU ROUTEUR
+echo  [04 / 11]  CONFIGURATION DU NOM DU ROUTEUR
 
 call :LINE
 echo.
@@ -473,7 +486,7 @@ goto :PAGE05
 cls
 call :LOGO
 
-echo  [05 / 00]  CONFIGURATION DE LA DESCRIPTION DU ROUTEUR
+echo  [05 / 11]  CONFIGURATION DE LA DESCRIPTION DU ROUTEUR
 
 call :LINE
 echo.
@@ -506,7 +519,7 @@ cls
 call :LOGO
 
 
-echo  [06 / 00]  Confirmation des donnees du routeur
+echo  [06 / 11]  Confirmation des donnees du routeur
 
 call :LINE
 echo.
@@ -559,7 +572,7 @@ if /i "%VALID_CONF%"=="Y" (
 cls 
 call :LOGO
 
-echo  [07 / 00]  GENERATION DES CLEF WIREGUARD DU CLIENT
+echo  [07 / 11]  GENERATION DES CLEF WIREGUARD DU CLIENT
 call :LINE
 echo.
 
@@ -635,7 +648,7 @@ goto :PAGE08
 cls
 call :LOGO
 
-echo  [08 / 00]  GENERATION DU SCRIPT DE CONFIGURATION CLIENT
+echo  [08 / 11]  GENERATION DU SCRIPT DE CONFIGURATION CLIENT
 
 call :LINE
 echo.
@@ -725,7 +738,7 @@ cls
 call :LOGO
 
 
-echo  [09 / 00]  GENERATION DU SCRIPT DE CONFIGURATION SERVEUR
+echo  [09 / 11]  GENERATION DU SCRIPT DE CONFIGURATION SERVEUR
 
 
 
@@ -797,7 +810,7 @@ cls
 call :LOGO
 
 
-echo  [10 / 00]  ENVOI DE LA CONFIGURATION CLIENT
+echo  [10 / 11]  ENVOI DE LA CONFIGURATION CLIENT
 
 call :LINE
 echo.
@@ -836,7 +849,7 @@ cls
 call :LOGO
 
 
-echo  [11 / 00]  ENVOI DE LA CONFIGURATION SERVER
+echo  [11 / 11]  ENVOI DE LA CONFIGURATION SERVER
 
 call :LINE
 echo.
@@ -895,7 +908,7 @@ call :LINE
 echo.
 echo       Merci d'avoir utilise BESTTIC.
 echo.
-echo       Appuyez sur une touche pour quitter l'installateur.
+call :LINE
 echo.
 pause > nul
 

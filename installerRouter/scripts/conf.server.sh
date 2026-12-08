@@ -1,8 +1,8 @@
 cat << EOF >> /etc/config/network
-config wireguard_WG_CLI 'RUT241'
-        option public_key 'qG3rr0gJep6n72ifzg5R94t6Pa4pGfwxiEZGzl9o/zA='
+config wireguard_WG_CLI 'rut241'
+        option public_key 'lAi0ftF1zhSBhU6BnD6OnF/9F6eGNRp/JDNaybzaMkM='
         list allowed_ips '10.200.1.2'
-        option description 'Created with VPN connection'
+        option description 'Conf with vpn connection and ssh'
         option route_allowed_ips '1'
         option force_tunlink '0'
         option tunlink 'any'
