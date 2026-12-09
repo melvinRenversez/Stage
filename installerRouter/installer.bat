@@ -160,6 +160,7 @@ endlocal & exit /b %RESULT%
 cls
 call :LOGO
 
+wg genpsk
 
 echo.
 echo   Bienvenue dans l'assistant d'installation BESTTIC.
@@ -177,11 +178,12 @@ echo      [04] Definition du nom du routeur
 echo      [05] Definition de la description du routeur
 echo      [06] Verification et confirmation des parametres du routeur
 echo      [07] Generation des clef Wireguard du client
-echo      [08] Configuration du script client (.sh)
-echo      [09] Configuration du script serveur (.sh)
-echo      [10] Envoie de la configuration client
-echo      [11] Envoie de la configuration server
-echo      [12] Test ping 
+echo      [08] Generation d'une clef partager
+echo      [09] Configuration du script client (.sh)
+echo      [10] Configuration du script serveur (.sh)
+echo      [11] Envoie de la configuration client
+echo      [12] Envoie de la configuration server
+@REM  echo      [13] Test ping 
 echo.
 call :LINE
 echo.
@@ -310,7 +312,7 @@ goto :PAGE03
 cls
 call :LOGO
 
-echo  [03 / 11]  CONFIGURATION DE L'ADRESSE IP WIREGUARD DU ROUTEUR
+echo  [03 / 12]  CONFIGURATION DE L'ADRESSE IP WIREGUARD DU ROUTEUR
 
 call :LINE
 echo.
@@ -381,17 +383,16 @@ if "%IP_CHECK_RESULT%"=="1" (
 @REM      goto :JUMP
 @REM  ) else (
 
-@REM      set "TEMP_FILE=./scripts/wg_allowed_ips.txt"
 
-@REM      ssh root@%SERVER_SSH_IP% "wg show WG_CLI allowed-ips" > %TEMP_FILE%
+@REM      ssh root@10.200.0.1 "wg show WG_CLI allowed-ips" > ./scripts/wg_allowed_ips.txt
 
 
-@REM      for /f "tokens=1,2,*" %%A in (%TEMP_FILE%) do (
+@REM      for /f "tokens=1,2,*" %%A in ("./scripts/wg_allowed_ips.txt") do (
 @REM          for %%B in (%%C) do (
 @REM              for /f "tokens=1 delims=/" %%D in ("%%B") do (
 @REM                  echo %%D
 
-@REM                  if "%ROUTER_WG_IP%"=="%%D" (
+@REM                  if "%v%"=="%%D" (
 @REM                      echo Trouve
 @REM                  ) else (
 @REM                      echo Non trouve
@@ -400,12 +401,11 @@ if "%IP_CHECK_RESULT%"=="1" (
 @REM          )
 @REM      )
 
-@REM      del "%TEMP_FILE%" >nul 2>&1
 @REM  )
 
 @REM  pause
 
-@REM  :JUMP
+@REM  @REM  :JUMP
 
 if /i "%CONFIRM_WG_IP%"=="Y" (
     goto :PAGE04
@@ -428,7 +428,7 @@ if /i "%CONFIRM_WG_IP%"=="Y" (
 cls
 call :LOGO
 
-echo  [04 / 11]  CONFIGURATION DU NOM DU ROUTEUR
+echo  [04 / 12]  CONFIGURATION DU NOM DU ROUTEUR
 
 call :LINE
 echo.
@@ -486,7 +486,7 @@ goto :PAGE05
 cls
 call :LOGO
 
-echo  [05 / 11]  CONFIGURATION DE LA DESCRIPTION DU ROUTEUR
+echo  [05 / 12]  CONFIGURATION DE LA DESCRIPTION DU ROUTEUR
 
 call :LINE
 echo.
@@ -519,7 +519,7 @@ cls
 call :LOGO
 
 
-echo  [06 / 11]  Confirmation des donnees du routeur
+echo  [06 / 12]  Confirmation des donnees du routeur
 
 call :LINE
 echo.
@@ -572,7 +572,7 @@ if /i "%VALID_CONF%"=="Y" (
 cls 
 call :LOGO
 
-echo  [07 / 11]  GENERATION DES CLEF WIREGUARD DU CLIENT
+echo  [07 / 12]  GENERATION DES CLEF WIREGUARD DU CLIENT
 call :LINE
 echo.
 
@@ -643,12 +643,59 @@ goto :PAGE08
 @REM  =============================================================
 @REM                          PAGE 08
 @REM  =============================================================
-
 :PAGE08
 cls
 call :LOGO
 
-echo  [08 / 11]  GENERATION DU SCRIPT DE CONFIGURATION CLIENT
+echo  [07 / 12]  GENERATION DE LA CLEF PARTAGEE
+call :LINE
+
+echo   Generation de la cle partagee...
+
+set "WG_PRESHARED_KEY_TEMP=%TEMP%\wg_client_private.tmp"
+
+wg genpsk > "%WG_PRESHARED_KEY_TEMP%"
+
+if errorlevel 1 (
+    echo.
+    echo   ERREUR : Impossible de generer la cle partagee.
+    pause
+    exit /b 1
+)
+
+
+
+call :LINE
+set /p "WG_PRESHARED_KEY="<"%WG_PRESHARED_KEY_TEMP%"
+
+del "%WG_PRESHARED_KEY_TEMP%" 2>nul
+
+echo.
+echo   Cle partagee generee avec succes.
+echo.
+echo   %WG_PRESHARED_KEY%
+echo.
+call :LINE
+
+call :TO
+
+pause
+
+goto :PAGE09
+
+@REM  =============================================================
+@REM                         END PAGE 08
+@REM  =============================================================
+
+@REM  =============================================================
+@REM                          PAGE 09
+@REM  =============================================================
+
+:PAGE09
+cls
+call :LOGO
+
+echo  [09 / 12]  GENERATION DU SCRIPT DE CONFIGURATION CLIENT
 
 call :LINE
 echo.
@@ -680,6 +727,7 @@ echo         list allowed_ips '%SERVER_WG_IP%'
 echo         option description 'BESTTIC - WIREGUARD SERVER'
 echo         option tunlink 'any'
 echo         option force_tunlink '0'
+echo         option preshared_key '%WG_PRESHARED_KEY%'
 echo EOF
 echo uci add firewall zone
 echo uci set firewall.@zone[-1].name='wireguard'
@@ -721,24 +769,24 @@ call :LINE
 echo.
 echo   [OK] Fichier generer
 call :TO
-goto :PAGE09
+goto :PAGE10
 
 @REM  =============================================================
-@REM                         END PAGE 08
-@REM  =============================================================
-
-
-@REM  =============================================================
-@REM                          PAGE 09
+@REM                         END PAGE 09
 @REM  =============================================================
 
 
-:PAGE09
+@REM  =============================================================
+@REM                          PAGE 10
+@REM  =============================================================
+
+
+:PAGE10
 cls
 call :LOGO
 
 
-echo  [09 / 11]  GENERATION DU SCRIPT DE CONFIGURATION SERVEUR
+echo  [10 / 12]  GENERATION DU SCRIPT DE CONFIGURATION SERVEUR
 
 
 
@@ -762,6 +810,7 @@ echo         option description '%ROUTER_DESCRIPTION%'
 echo         option route_allowed_ips '1'
 echo         option force_tunlink '0'
 echo         option tunlink 'any'
+echo         option preshared_key '%WG_PRESHARED_KEY%'
 echo EOF
 echo uci commit network
 echo /etc/init.d/network reload
@@ -794,23 +843,23 @@ call :LINE
 echo.
 echo   [OK] Fichier generer
 call :TO
-@REM  goto :PAGE07
+goto :PAGE11
 
 
 @REM  =============================================================
-@REM                         END PAGE 09
+@REM                         END PAGE 10
 @REM  =============================================================
 
 
 @REM  =============================================================
-@REM                          PAGE 10
+@REM                          PAGE 11
 @REM  =============================================================
-:PAGE10
+:PAGE11
 cls
 call :LOGO
 
 
-echo  [10 / 11]  ENVOI DE LA CONFIGURATION CLIENT
+echo  [11 / 12]  ENVOI DE LA CONFIGURATION CLIENT
 
 call :LINE
 echo.
@@ -829,27 +878,28 @@ if errorlevel 1 (
     echo  Verifiez le mot de passe root et la connexion au routeur.
     echo.
     pause
-    goto :PAGE10
+    goto :PAGE11
 ) else (
     echo.
     echo  [OK] Configuration client envoyee avec succes.
     echo.
+    goto :PAGE12
 )
 
 @REM  =============================================================
-@REM                         END PAGE 10
+@REM                         END PAGE 11
 @REM  =============================================================
 
 
 @REM  =============================================================
-@REM                          PAGE 11
+@REM                          PAGE 12
 @REM  =============================================================
-:PAGE11
+:PAGE12
 cls
 call :LOGO
 
 
-echo  [11 / 11]  ENVOI DE LA CONFIGURATION SERVER
+echo  [12 / 12]  ENVOI DE LA CONFIGURATION SERVER
 
 call :LINE
 echo.
@@ -868,7 +918,7 @@ if errorlevel 1 (
     echo  Verifiez le mot de passe root et la connexion au routeur.
     echo.
     pause
-    goto :PAGE11
+    goto :PAGE12
 ) else (
     echo.
     echo  [OK] Configuration server envoyee avec succes.
@@ -878,7 +928,7 @@ if errorlevel 1 (
 )
 
 @REM  =============================================================
-@REM                         END PAGE 11
+@REM                         END PAGE 12
 @REM  =============================================================
 
 
@@ -889,7 +939,7 @@ if errorlevel 1 (
 cls
 call :LOGO
 
-echo  [11 / 11]  INSTALLATION TERMINEE
+echo  [** / **]  INSTALLATION TERMINEE
 
 call :LINE
 echo.

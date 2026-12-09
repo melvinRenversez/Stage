@@ -12,8 +12,14 @@ v1.0, 23-11-2026
 :source-highlighter: highlight.js
 :copy-to-clipboard:
 :autofit-option:
+:image-resources:
+:imagesdir: ./images
+:imagesoutdir: ./images
+:pdf-page-size: A4
+:pdf-theme: theme.yml
+:pdf-themesdir: .
 
-WARNING: L'adresse IP publique présentée dans cette documentation est fictive et utilisée uniquement à titre d'exemple. Elle ne correspond pas à l'adresse réelle du serveur.
+WARNING: L'adresse IP publique ainsi que toutes les clefs présentées dans cette documentation sont fictives et utilisées uniquement à titre d'exemple. Elles ne correspondent pas aux informations réelles du serveur.
 
 == Configurer Wireguard sur ``Windows``
 
@@ -39,6 +45,18 @@ image::image-2.png[]
 
 NOTE: Retenez votre clef publique, qui est ici : `8J1xAFxZAVSCDzvCzLGc8MDbIPHRcHuldNviSPiyQyQ=`.
 
+=== Créer une clef prépartagée
+
+Ouvrez PowerShell et saisissez la commande suivante :
+
+[source,powershell]
+
+wg genpsk
+
+image::image-11.png[]
+
+NOTE: Conservez la clef prépartagée générée. Dans cet exemple, il s'agit de ``ZTdnZRDAKlzDWHhLcYZwnzIDpZRxNaos9kQoUQRfhzY=``.
+
 === Accéder à l'interface du serveur WireGuard
 
 Sur le serveur WireGuard, accéder à l'interface d'administration de WireGuard.
@@ -57,7 +75,7 @@ En bas de la page, saisir le nom de votre utilisateur, qui est ici `Demo`, puis 
 
 image::image-5.png[]
 
-NOTE: Retenez la clef publique de votre instance, qui est ici : `ZTdnZRDAKlzDWHhLcYZwnzIDpZRxNaos9kQoUQRfhzY=`.
+NOTE: Retenez la clef publique de votre instance, qui est ici : `WR15OEZaYJDbS5s4H+D/KPrGXBq2e2ftEJ+fWPym34A=`.
 
 === Configurer le nouvel utilisateur
 
@@ -65,7 +83,7 @@ Une fois l'utilisateur ajouté, renseigner la clef publique générée précéde
 
 Vous pouvez également ajouter une description à ce client.
 
-image::image-6.png[]
+image::image-12.png[]
 
 NOTE: Retenez la valeur `Allowed IPs` générée lors de l'ajout de l'utilisateur. Dans cet exemple, il s'agit de `10.200.0.3/32`.
 
@@ -81,6 +99,7 @@ Address = 10.200.0.3/32
 
 [Peer]
 PublicKey = ZTdnZRDAKlzDWHhLcYZwnzIDpZRxNaos9kQoUQRfhzY=
+PresharedKey = ZTdnZRDAKlzDWHhLcYZwnzIDpZRxNaos9kQoUQRfhzY=
 AllowedIPs = 10.200.0.0/24, 10.200.1.0/24
 Endpoint = 203.0.113.10:51820
 PersistentKeepalive = 25
@@ -96,7 +115,7 @@ PersistentKeepalive = 25
 
 `PersistentKeepalive` : Définir l'intervalle, en secondes, entre les messages de maintien de connexion envoyés au serveur.
 
-image::image-7.png[]
+image::image-6.png[]
 
 - `Interface` : Contient les paramètres de configuration du PC Windows, notamment son adresse IP et sa clef privée.
 - `Peer` : Contient les paramètres de connexion au serveur WireGuard, notamment sa clef publique, son adresse et les réseaux accessibles.
@@ -106,19 +125,69 @@ image::image-7.png[]
 
 Enregistrer votre configuration, puis l'activer à l'aide du bouton `Activer`.
 
-image::image-8.png[]
+image::image-13.png[]
+
 
 === Vérifier l'établissement de la connexion
 
 Après quelques secondes, les champs `Dernier établissement d'une liaison` et `Transfert` devraient afficher des informations actualisées, indiquant que la connexion est établie.
 
-image::image-9.png[]
+image::image-7.png[]
 
 === Tester la connectivité
 
 Pour vérifier que la connexion fonctionne, vous pouvez envoyer une requête ping à votre passerelle, dont l'adresse est ici `10.200.0.1`.
 
 image::image-10.png[]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 == Configurer un routeur `Teltonika`
 
@@ -209,6 +278,16 @@ Ce champ est facultatif.
 Le script affiche un récapitulatif des paramètres saisis.
 
 L'utilisateur doit confirmer les informations avant de poursuivre la génération de la configuration.
+
+==== Génération de la clef prépartagée
+
+Le script génère une clef prépartagée WireGuard (*PresharedKey*) propre à chaque client afin de renforcer la sécurité des connexions.
+
+Cette protection ajoute une couche de sécurité supplémentaire, notamment face aux menaces liées à l'informatique quantique.
+
+Le 2 décembre 2026, la NSA a publié une mise en garde appelant à accélérer l'adoption de la cryptographie post-quantique.
+
+La clef prépartagée renforce la protection de WireGuard.
 
 ==== Génération des clefs WireGuard
 

@@ -1067,14 +1067,15 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#_télécharger_et_installer_wireguard">1.1. Télécharger et installer WireGuard</a></li>
 <li><a href="#_créer_un_nouveau_tunnel">1.2. Créer un nouveau tunnel</a></li>
 <li><a href="#_nommer_le_tunnel">1.3. Nommer le tunnel</a></li>
-<li><a href="#_accéder_à_linterface_du_serveur_wireguard">1.4. Accéder à l&#8217;interface du serveur WireGuard</a></li>
-<li><a href="#_modifier_linstance_wireguard">1.5. Modifier l&#8217;instance WireGuard</a></li>
-<li><a href="#_ajouter_un_utilisateur">1.6. Ajouter un utilisateur</a></li>
-<li><a href="#_configurer_le_nouvel_utilisateur">1.7. Configurer le nouvel utilisateur</a></li>
-<li><a href="#_configurer_le_tunnel_sous_windows">1.8. Configurer le tunnel sous Windows</a></li>
-<li><a href="#_activer_le_tunnel">1.9. Activer le tunnel</a></li>
-<li><a href="#_vérifier_létablissement_de_la_connexion">1.10. Vérifier l&#8217;établissement de la connexion</a></li>
-<li><a href="#_tester_la_connectivité">1.11. Tester la connectivité</a></li>
+<li><a href="#_créer_une_clef_prépartagée">1.4. Créer une clef prépartagée</a></li>
+<li><a href="#_accéder_à_linterface_du_serveur_wireguard">1.5. Accéder à l&#8217;interface du serveur WireGuard</a></li>
+<li><a href="#_modifier_linstance_wireguard">1.6. Modifier l&#8217;instance WireGuard</a></li>
+<li><a href="#_ajouter_un_utilisateur">1.7. Ajouter un utilisateur</a></li>
+<li><a href="#_configurer_le_nouvel_utilisateur">1.8. Configurer le nouvel utilisateur</a></li>
+<li><a href="#_configurer_le_tunnel_sous_windows">1.9. Configurer le tunnel sous Windows</a></li>
+<li><a href="#_activer_le_tunnel">1.10. Activer le tunnel</a></li>
+<li><a href="#_vérifier_létablissement_de_la_connexion">1.11. Vérifier l&#8217;établissement de la connexion</a></li>
+<li><a href="#_tester_la_connectivité">1.12. Tester la connectivité</a></li>
 </ul>
 </li>
 <li><a href="#_configurer_un_routeur_teltonika">2. Configurer un routeur <code>Teltonika</code></a>
@@ -1090,11 +1091,12 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#_définition_du_nom_du_routeur">2.4.4. Définition du nom du routeur</a></li>
 <li><a href="#_définition_de_la_description">2.4.5. Définition de la description</a></li>
 <li><a href="#_vérification_des_paramètres">2.4.6. Vérification des paramètres</a></li>
-<li><a href="#_génération_des_clefs_wireguard">2.4.7. Génération des clefs WireGuard</a></li>
-<li><a href="#_génération_du_script_client">2.4.8. Génération du script client</a></li>
-<li><a href="#_génération_du_script_serveur">2.4.9. Génération du script serveur</a></li>
-<li><a href="#_envoi_de_la_configuration_client">2.4.10. Envoi de la configuration client</a></li>
-<li><a href="#_envoi_de_la_configuration_serveur">2.4.11. Envoi de la configuration serveur</a></li>
+<li><a href="#_génération_de_la_clef_prépartagée">2.4.7. Génération de la clef prépartagée</a></li>
+<li><a href="#_génération_des_clefs_wireguard">2.4.8. Génération des clefs WireGuard</a></li>
+<li><a href="#_génération_du_script_client">2.4.9. Génération du script client</a></li>
+<li><a href="#_génération_du_script_serveur">2.4.10. Génération du script serveur</a></li>
+<li><a href="#_envoi_de_la_configuration_client">2.4.11. Envoi de la configuration client</a></li>
+<li><a href="#_envoi_de_la_configuration_serveur">2.4.12. Envoi de la configuration serveur</a></li>
 </ul>
 </li>
 <li><a href="#_fin_de_linstallation">2.5. Fin de l&#8217;installation</a></li>
@@ -1113,7 +1115,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <i class="fa icon-warning" title="Warning"></i>
 </td>
 <td class="content">
-L&#8217;adresse IP publique présentée dans cette documentation est fictive et utilisée uniquement à titre d&#8217;exemple. Elle ne correspond pas à l&#8217;adresse réelle du serveur.
+L&#8217;adresse IP publique ainsi que toutes les clefs présentées dans cette documentation sont fictives et utilisées uniquement à titre d&#8217;exemple. Elles ne correspondent pas aux informations réelles du serveur.
 </td>
 </tr>
 </table>
@@ -1133,7 +1135,7 @@ L&#8217;adresse IP publique présentée dans cette documentation est fictive et 
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="images/image.png" alt="image">
+<img src="./images/image.png" alt="image">
 </div>
 </div>
 </div>
@@ -1144,7 +1146,7 @@ L&#8217;adresse IP publique présentée dans cette documentation est fictive et 
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="images/image-1.png" alt="image 1">
+<img src="./images/image-1.png" alt="image 1">
 </div>
 </div>
 </div>
@@ -1155,7 +1157,7 @@ L&#8217;adresse IP publique présentée dans cette documentation est fictive et 
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="images/image-2.png" alt="image 2">
+<img src="./images/image-2.png" alt="image 2">
 </div>
 </div>
 <div class="admonitionblock note">
@@ -1172,35 +1174,18 @@ Retenez votre clef publique, qui est ici : <code>8J1xAFxZAVSCDzvCzLGc8MDbIPHRcHu
 </div>
 </div>
 <div class="sect2">
-<h3 id="_accéder_à_linterface_du_serveur_wireguard">1.4. Accéder à l&#8217;interface du serveur WireGuard</h3>
+<h3 id="_créer_une_clef_prépartagée">1.4. Créer une clef prépartagée</h3>
 <div class="paragraph">
-<p>Sur le serveur WireGuard, accéder à l&#8217;interface d&#8217;administration de WireGuard.</p>
+<p>Ouvrez PowerShell et saisissez la commande suivante :</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-powershell hljs" data-lang="powershell">wg genpsk</code></pre>
+</div>
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="images/image-3.png" alt="image 3">
-</div>
-</div>
-</div>
-<div class="sect2">
-<h3 id="_modifier_linstance_wireguard">1.5. Modifier l&#8217;instance WireGuard</h3>
-<div class="paragraph">
-<p>Une fois dans l&#8217;interface WireGuard, modifier l&#8217;instance <code>WG_ADMIN</code>.</p>
-</div>
-<div class="imageblock">
-<div class="content">
-<img src="images/image-4.png" alt="image 4">
-</div>
-</div>
-</div>
-<div class="sect2">
-<h3 id="_ajouter_un_utilisateur">1.6. Ajouter un utilisateur</h3>
-<div class="paragraph">
-<p>En bas de la page, saisir le nom de votre utilisateur, qui est ici <code>Demo</code>, puis cliquer sur <code>Add</code>, à droite.</p>
-</div>
-<div class="imageblock">
-<div class="content">
-<img src="images/image-5.png" alt="image 5">
+<img src="./images/image-11.png" alt="image 11">
 </div>
 </div>
 <div class="admonitionblock note">
@@ -1210,14 +1195,59 @@ Retenez votre clef publique, qui est ici : <code>8J1xAFxZAVSCDzvCzLGc8MDbIPHRcHu
 <i class="fa icon-note" title="Note"></i>
 </td>
 <td class="content">
-Retenez la clef publique de votre instance, qui est ici : <code>ZTdnZRDAKlzDWHhLcYZwnzIDpZRxNaos9kQoUQRfhzY=</code>.
+Conservez la clef prépartagée générée. Dans cet exemple, il s&#8217;agit de <code>ZTdnZRDAKlzDWHhLcYZwnzIDpZRxNaos9kQoUQRfhzY=</code>.
 </td>
 </tr>
 </table>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_configurer_le_nouvel_utilisateur">1.7. Configurer le nouvel utilisateur</h3>
+<h3 id="_accéder_à_linterface_du_serveur_wireguard">1.5. Accéder à l&#8217;interface du serveur WireGuard</h3>
+<div class="paragraph">
+<p>Sur le serveur WireGuard, accéder à l&#8217;interface d&#8217;administration de WireGuard.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="./images/image-3.png" alt="image 3">
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_modifier_linstance_wireguard">1.6. Modifier l&#8217;instance WireGuard</h3>
+<div class="paragraph">
+<p>Une fois dans l&#8217;interface WireGuard, modifier l&#8217;instance <code>WG_ADMIN</code>.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="./images/image-4.png" alt="image 4">
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_ajouter_un_utilisateur">1.7. Ajouter un utilisateur</h3>
+<div class="paragraph">
+<p>En bas de la page, saisir le nom de votre utilisateur, qui est ici <code>Demo</code>, puis cliquer sur <code>Add</code>, à droite.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="./images/image-5.png" alt="image 5">
+</div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Retenez la clef publique de votre instance, qui est ici : <code>WR15OEZaYJDbS5s4H+D/KPrGXBq2e2ftEJ+fWPym34A=</code>.
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_configurer_le_nouvel_utilisateur">1.8. Configurer le nouvel utilisateur</h3>
 <div class="paragraph">
 <p>Une fois l&#8217;utilisateur ajouté, renseigner la clef publique générée précédemment (<code>8J1xAFxZAVSCDzvCzLGc8MDbIPHRcHuldNviSPiyQyQ=</code>) dans le champ correspondant. Cocher ensuite <code>Route allowed IPs</code>, puis enregistrer les modifications en cliquant sur <code>Save &amp; Apply</code>.</p>
 </div>
@@ -1226,7 +1256,7 @@ Retenez la clef publique de votre instance, qui est ici : <code>ZTdnZRDAKlzDWHhL
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="images/image-6.png" alt="image 6">
+<img src="./images/image-12.png" alt="image 12">
 </div>
 </div>
 <div class="admonitionblock note">
@@ -1243,7 +1273,7 @@ Retenez la valeur <code>Allowed IPs</code> générée lors de l&#8217;ajout de l
 </div>
 </div>
 <div class="sect2">
-<h3 id="_configurer_le_tunnel_sous_windows">1.8. Configurer le tunnel sous Windows</h3>
+<h3 id="_configurer_le_tunnel_sous_windows">1.9. Configurer le tunnel sous Windows</h3>
 <div class="paragraph">
 <p>Une fois cette opération terminée, retournez dans le client WireGuard sous Windows.</p>
 </div>
@@ -1256,6 +1286,7 @@ Retenez la valeur <code>Allowed IPs</code> générée lors de l&#8217;ajout de l
 
 [Peer]
 PublicKey = ZTdnZRDAKlzDWHhLcYZwnzIDpZRxNaos9kQoUQRfhzY=
+PresharedKey = ZTdnZRDAKlzDWHhLcYZwnzIDpZRxNaos9kQoUQRfhzY=
 AllowedIPs = 10.200.0.0/24, 10.200.1.0/24
 Endpoint = 203.0.113.10:51820
 PersistentKeepalive = 25</code></pre>
@@ -1278,7 +1309,7 @@ PersistentKeepalive = 25</code></pre>
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="images/image-7.png" alt="image 7">
+<img src="./images/image-6.png" alt="image 6">
 </div>
 </div>
 <div class="ulist">
@@ -1293,35 +1324,35 @@ PersistentKeepalive = 25</code></pre>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_activer_le_tunnel">1.9. Activer le tunnel</h3>
+<h3 id="_activer_le_tunnel">1.10. Activer le tunnel</h3>
 <div class="paragraph">
 <p>Enregistrer votre configuration, puis l&#8217;activer à l&#8217;aide du bouton <code>Activer</code>.</p>
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="images/image-8.png" alt="image 8">
+<img src="./images/image-13.png" alt="image 13">
 </div>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_vérifier_létablissement_de_la_connexion">1.10. Vérifier l&#8217;établissement de la connexion</h3>
+<h3 id="_vérifier_létablissement_de_la_connexion">1.11. Vérifier l&#8217;établissement de la connexion</h3>
 <div class="paragraph">
 <p>Après quelques secondes, les champs <code>Dernier établissement d&#8217;une liaison</code> et <code>Transfert</code> devraient afficher des informations actualisées, indiquant que la connexion est établie.</p>
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="images/image-9.png" alt="image 9">
+<img src="./images/image-7.png" alt="image 7">
 </div>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_tester_la_connectivité">1.11. Tester la connectivité</h3>
+<h3 id="_tester_la_connectivité">1.12. Tester la connectivité</h3>
 <div class="paragraph">
 <p>Pour vérifier que la connexion fonctionne, vous pouvez envoyer une requête ping à votre passerelle, dont l&#8217;adresse est ici <code>10.200.0.1</code>.</p>
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="images/image-10.png" alt="image 10">
+<img src="./images/image-10.png" alt="image 10">
 </div>
 </div>
 </div>
@@ -1480,7 +1511,22 @@ Pour utiliser le script de configuration, vous devez être connecté au réseau 
 </div>
 </div>
 <div class="sect3">
-<h4 id="_génération_des_clefs_wireguard">2.4.7. Génération des clefs WireGuard</h4>
+<h4 id="_génération_de_la_clef_prépartagée">2.4.7. Génération de la clef prépartagée</h4>
+<div class="paragraph">
+<p>Le script génère une clef prépartagée WireGuard (<strong>PresharedKey</strong>) propre à chaque client afin de renforcer la sécurité des connexions.</p>
+</div>
+<div class="paragraph">
+<p>Cette protection ajoute une couche de sécurité supplémentaire, notamment face aux menaces liées à l&#8217;informatique quantique.</p>
+</div>
+<div class="paragraph">
+<p>Le 2 décembre 2026, la NSA a publié une mise en garde appelant à accélérer l&#8217;adoption de la cryptographie post-quantique.</p>
+</div>
+<div class="paragraph">
+<p>La clef prépartagée renforce la protection de WireGuard.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_génération_des_clefs_wireguard">2.4.8. Génération des clefs WireGuard</h4>
 <div class="paragraph">
 <p>Le script génère automatiquement une paire de clefs WireGuard pour le client :</p>
 </div>
@@ -1496,7 +1542,7 @@ Pour utiliser le script de configuration, vous devez être connecté au réseau 
 </div>
 </div>
 <div class="sect3">
-<h4 id="_génération_du_script_client">2.4.8. Génération du script client</h4>
+<h4 id="_génération_du_script_client">2.4.9. Génération du script client</h4>
 <div class="paragraph">
 <p>Le script génère automatiquement le fichier <code>conf.client.sh</code>.</p>
 </div>
@@ -1505,7 +1551,7 @@ Pour utiliser le script de configuration, vous devez être connecté au réseau 
 </div>
 </div>
 <div class="sect3">
-<h4 id="_génération_du_script_serveur">2.4.9. Génération du script serveur</h4>
+<h4 id="_génération_du_script_serveur">2.4.10. Génération du script serveur</h4>
 <div class="paragraph">
 <p>Le script génère automatiquement le fichier <code>conf.server.sh</code>.</p>
 </div>
@@ -1514,7 +1560,7 @@ Pour utiliser le script de configuration, vous devez être connecté au réseau 
 </div>
 </div>
 <div class="sect3">
-<h4 id="_envoi_de_la_configuration_client">2.4.10. Envoi de la configuration client</h4>
+<h4 id="_envoi_de_la_configuration_client">2.4.11. Envoi de la configuration client</h4>
 <div class="paragraph">
 <p>Le script transmet le fichier <code>conf.client.sh</code> au routeur local à l&#8217;aide d&#8217;une connexion SSH.</p>
 </div>
@@ -1523,7 +1569,7 @@ Pour utiliser le script de configuration, vous devez être connecté au réseau 
 </div>
 </div>
 <div class="sect3">
-<h4 id="_envoi_de_la_configuration_serveur">2.4.11. Envoi de la configuration serveur</h4>
+<h4 id="_envoi_de_la_configuration_serveur">2.4.12. Envoi de la configuration serveur</h4>
 <div class="paragraph">
 <p>Le script transmet ensuite le fichier <code>conf.server.sh</code> au serveur WireGuard à l&#8217;aide d&#8217;une connexion SSH.</p>
 </div>
@@ -1544,7 +1590,7 @@ Pour utiliser le script de configuration, vous devez être connecté au réseau 
 <div id="footer">
 <div id="footer-text">
 Version 1.0<br>
-Last updated 2026-12-08 14:07:13 +0100
+Last updated 2026-12-09 10:59:24 +0100
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/highlight.min.js"></script>

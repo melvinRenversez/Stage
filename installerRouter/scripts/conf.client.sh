@@ -1,7 +1,7 @@
 cat << EOF >> /etc/config/network
 config interface 'BESTTIC'
-        option public_key 'lAi0ftF1zhSBhU6BnD6OnF/9F6eGNRp/JDNaybzaMkM='
-        option private_key 'SFh8bcgnDFXnpc2cC/7Th/dYJLTTC1/3Gzzobj7jwk0='
+        option public_key 'wEsmI+ukOFa4RGQVFAWJK4Q9Sx2WAnsD94pLBPXH8gw='
+        option private_key 'AOZBRKL9hRAsmAJZyIZORFhNeI4saPQdCQADt8yngXE='
         option listen_port '51821'
         option proto 'wireguard'
         list addresses '10.200.1.2/24'
@@ -17,6 +17,7 @@ config wireguard_BESTTIC 'Server'
         option description 'BESTTIC - WIREGUARD SERVER'
         option tunlink 'any'
         option force_tunlink '0'
+        option preshared_key '4IAHFn2S66EX4nQsn+r3dZ2buUw+OYJb23ZT14kws48='
 EOF
 uci add firewall zone
 uci set firewall.@zone[-1].name='wireguard'

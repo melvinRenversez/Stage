@@ -1,0 +1,15 @@
+extends: default
+
+page:
+  size: A4
+  margin: 20mm
+
+base:
+  font-family: Noto Serif
+
+heading:
+  font-family: Noto Serif
+  font-style: bold
+
+image:
+  align: center
