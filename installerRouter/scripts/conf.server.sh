@@ -1,12 +1,13 @@
 cat << EOF >> /etc/config/network
-config wireguard_WG_CLI 'rut241'
-        option public_key 'wEsmI+ukOFa4RGQVFAWJK4Q9Sx2WAnsD94pLBPXH8gw='
-        list allowed_ips '10.200.1.2'
-        option description 'preshared key'
+config wireguard_WG_CLI 'NAT'
+        option public_key 'rrJdkh4ocIPfv5ihYwXY8Ha5eo0KoDY709PUYCXlyiE='
+        list allowed_ips '10.200.1.2/32'
+        list allowed_ips '10.201.2.0/24'
+        option description 'NAT'
         option route_allowed_ips '1'
         option force_tunlink '0'
         option tunlink 'any'
-        option preshared_key '4IAHFn2S66EX4nQsn+r3dZ2buUw+OYJb23ZT14kws48='
+        option preshared_key 'y5pluz4OffLm9KjQxP4vhLPoHWn7T4lDffLm/SS+C7o='
 EOF
 uci commit network
 /etc/init.d/network reload

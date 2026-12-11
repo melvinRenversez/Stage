@@ -648,34 +648,72 @@ uci commit firewall
 
 
 
+uci add_list dhcp.@dnsmasq[0].address='/cli.besttic/10.200.1.2'
+uci commit dhcp
+/etc/init.d/dnsmasq restart
 
 
+uci del_list dhcp.@dnsmasq[0].address='/router.besttic/10.200.0.1'
+uci del_list dhcp.@dnsmasq[0].address='/cli.besttic/10.200.1.2'
+uci commit dhcp
+/etc/init.d/dnsmasq restart
 
 
 
 
+==
+gestino fichier debian 
 
+== ==(pas samba)
 
+fluide 
+interface graphic
+==
 
 
 
+fileX
 
+sudo mkdir -p /opt/filex/data
+sudo mkdir -p /srv/filex/files
 
+mkdir -p /opt/filex
+cd /opt/filex
 
 
 
 
+=)========
 
+FROM ghcr.io/brf-tech/filex:latest
 
+EXPOSE 5212
 
+ENV FILEX_DEFAULT_STORAGE_DRIVER=local
+ENV FILEX_DEFAULT_STORAGE_PATH=/srv/files
 
+VOLUME ["/data", "/srv/files"]
 
 
+=)========
 
 
+services:
+  filex:
+    build: .
+    container_name: filex
+    restart: unless-stopped
 
+    ports:
+      - "5212:5212"
 
+    environment:
+      FILEX_DEFAULT_STORAGE_DRIVER: local
+      FILEX_DEFAULT_STORAGE_PATH: /srv/files
 
+    volumes:
+      - ./data:/data
+      - ./files:/srv/files
 
 
 
@@ -688,15 +726,23 @@ uci commit firewall
 
 
 
+ajouter slave NAT - Firewall
+ajouter server allowedIP - 
 
 
 
+ iptables -t nat -I PREROUTING -i BESTTIC -d 10.201.1.0/24 -j NETMAP --to 192.168.20.0/24
 
+ iptables -t nat -I POSTROUTING -o BESTTIC -s 192.168.20.0/24 -j NETMAP --to 10.201.1.0/24
 
 
 
+iptables -t nat -I PREROUTING -i BESTTIC -d 10.201.1.0/24 -j NETMAP --to 192.168.20.0/24
+iptables -t nat -I POSTROUTING -o BESTTIC -s 192.168.20.0/24 -j NETMAP --to 10.201.1.0/24
 
 
+LAN_WG_IP_FORMATED
+ROUTER_LAN_IP_FORMATED
 
 
 
@@ -706,10 +752,13 @@ uci commit firewall
 
 
 
+iptables -t nat -C PREROUTING -i BESTTIC -d 10.201.2.0/24 -j NETMAP --to 192.168.20.0/24 && echo "OK" || echo "ABSENTE"
 
 
 
+iptables -t nat -I PREROUTING -i BESTTIC -d 10.201.2.0/24 -j NETMAP --to 192.168.20.0/24
 
+iptables -t nat -I POSTROUTING -o BESTTIC -s 192.168.20.0/24 -j NETMAP --to 10.201.2.0/24
 
 
 
@@ -728,6 +777,17 @@ uci commit firewall
 
 
 
+
+VOIP 
+---
+linephone
+
+message + call
+
+= outil de status
+
+anuaire
+----
 
 
 

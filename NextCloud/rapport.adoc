@@ -1,0 +1,20 @@
+= Documentation technique : NextCloud
+Melvin Renversez
+v1.0, 23-11-2026
+:toc: left
+:toc-title: Sommaire
+:docinfo: shared
+:toclevels: 4
+:sectnums:
+:sectnumlevels: 3
+:imagesdir: images
+:icons: font
+:source-highlighter: highlight.js
+:copy-to-clipboard:
+:autofit-option:
+
+
+
+
+
+

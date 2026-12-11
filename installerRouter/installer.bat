@@ -160,8 +160,6 @@ endlocal & exit /b %RESULT%
 cls
 call :LOGO
 
-wg genpsk
-
 echo.
 echo   Bienvenue dans l'assistant d'installation BESTTIC.
 echo.
@@ -177,6 +175,7 @@ echo      [03] Configuration de l'adresse IP Wireguard du routeur
 echo      [04] Definition du nom du routeur
 echo      [05] Definition de la description du routeur
 echo      [06] Verification et confirmation des parametres du routeur
+echo      [06.5] creation des regle S-D NAT
 echo      [07] Generation des clef Wireguard du client
 echo      [08] Generation d'une clef partager
 echo      [09] Configuration du script client (.sh)
@@ -679,13 +678,40 @@ call :LINE
 
 call :TO
 
-pause
-
-goto :PAGE09
+@REM  goto :PAGE09
+goto :DEV
 
 @REM  =============================================================
 @REM                         END PAGE 08
 @REM  =============================================================
+
+
+:DEV
+cls
+echo %LAN_WG_IP%
+
+
+
+
+set "ipID="
+for /f "tokens=4 delims=." %%a in ("%ROUTER_WG_IP%") do set "ipID=%%a"
+
+set "LAN_WG_IP_FORMATED=%LAN_WG_IP%"
+set "LAN_WG_IP_FORMATED=!LAN_WG_IP_FORMATED:x=%ipID%!"
+
+echo !LAN_WG_IP_FORMATED!
+
+set "ROUTER_LAN_IP=%ROUTER_LOCAL_IP%"
+for /f "tokens=1-3 delims=." %%a in ("!ROUTER_LAN_IP!") do (
+    set "ROUTER_LAN_IP_FORMATED=%%a.%%b.%%c.0"
+)
+echo !ROUTER_LAN_IP_FORMATED!
+
+
+
+goto :PAGE09
+
+
 
 @REM  =============================================================
 @REM                          PAGE 09
@@ -729,19 +755,35 @@ echo         option tunlink 'any'
 echo         option force_tunlink '0'
 echo         option preshared_key '%WG_PRESHARED_KEY%'
 echo EOF
+
 echo uci add firewall zone
 echo uci set firewall.@zone[-1].name='wireguard'
 echo uci set firewall.@zone[-1].network='BESTTIC'
 echo uci set firewall.@zone[-1].input='ACCEPT'
 echo uci set firewall.@zone[-1].output='ACCEPT'
 echo uci set firewall.@zone[-1].forward='REJECT'
-echo uci set firewall.@zone[-1].enabled='1'
+
+echo uci set firewall.@zone[0].masq='1'
+
 echo uci commit firewall
-echo /etc/init.d/firewall restart
+
 echo uci commit network
 echo /etc/init.d/network reload
 echo ifdown BESTTIC
 echo ifup BESTTIC
+
+echo opkg update
+echo opkg install iptables-mod-nat-extra kmod-ipt-nat
+echo modprobe xt_NETMAP
+
+echo cat ^>^> /etc/firewall.user ^<^< 'EOF'
+echo.
+echo # BESTTIC - WireGuard NETMAP
+echo iptables -t nat -A prerouting_wireguard_rule -d 10.201.2.0/24 -j NETMAP --to 192.168.20.0/24
+echo iptables -t nat -A postrouting_wireguard_rule -s 192.168.20.0/24 -j NETMAP --to 10.201.2.0/24
+echo EOF
+
+echo /etc/init.d/firewall restart
 ) > %CLIENT_SCRIPT_PATH%
 
 @REM  type local.sh
@@ -770,6 +812,7 @@ echo.
 echo   [OK] Fichier generer
 call :TO
 goto :PAGE10
+@REM  goto :DEV
 
 @REM  =============================================================
 @REM                         END PAGE 09
@@ -805,7 +848,8 @@ echo  et les informations de connexion definis precedemment.
 echo cat ^<^< EOF ^>^> /etc/config/network
 echo config wireguard_%CLIENT_GROUP_NAME% '%ROUTER_NAME%'
 echo         option public_key '%CLIENT_PUBLIC_KEY%'
-echo         list allowed_ips '%ROUTER_WG_IP%'
+echo         list allowed_ips '%ROUTER_WG_IP%/32'
+echo         list allowed_ips '%LAN_WG_IP_FORMATED%/24'
 echo         option description '%ROUTER_DESCRIPTION%'
 echo         option route_allowed_ips '1'
 echo         option force_tunlink '0'
@@ -957,10 +1001,8 @@ echo.
 call :LINE
 echo.
 echo       Merci d'avoir utilise BESTTIC.
-echo.
-call :LINE
-echo.
-pause > nul
+call :LOGO
+pause
 
 exit /b 0
 
