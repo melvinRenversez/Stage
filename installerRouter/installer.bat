@@ -167,28 +167,40 @@ echo   Cet assistant vous accompagnera tout au long du processus
 echo   de configuration et de deploiement automatique de WIREGUARD
 echo   sur vos routeurs.
 echo.
+call :LINE
+echo.
+echo   ATTENTION :
+echo.
+echo   Pour utiliser le script de configuration, vous devez etre
+echo   connecte au reseau local du routeur que vous souhaitez
+echo   configurer et disposer d'une connexion WireGuard
+echo   au reseau ADMIN.
+echo.
+call :LINE
+echo.
 echo   ETAPES DE L'INSTALLATION :
 echo.
 echo      [01] Verification du fichier .env
-echo      [02] Configuration de l'adresse IP local du routeur
-echo      [03] Configuration de l'adresse IP Wireguard du routeur
+echo      [02] Configuration de l'adresse IP locale du routeur
+echo      [03] Configuration de l'adresse IP WireGuard du routeur
 echo      [04] Definition du nom du routeur
 echo      [05] Definition de la description du routeur
 echo      [06] Verification et confirmation des parametres du routeur
-echo      [06.5] creation des regle S-D NAT
-echo      [07] Generation des clef Wireguard du client
-echo      [08] Generation d'une clef partager
+echo      [06.5] Creation des regles S-D NAT
+echo      [07] Generation des clefs WireGuard du client
+echo      [08] Generation d'une clef prepartagee
 echo      [09] Configuration du script client (.sh)
 echo      [10] Configuration du script serveur (.sh)
-echo      [11] Envoie de la configuration client
-echo      [12] Envoie de la configuration server
-@REM  echo      [13] Test ping 
+echo      [11] Envoi de la configuration client
+echo      [12] Envoi de la configuration serveur
+@REM  echo      [13] Test ping
 echo.
 call :LINE
 echo.
 echo   Appuyez sur ENTREE pour demarrer le processus d'installation.
 pause >nul
 goto :PAGE01
+
 
 @REM  =============================================================
 @REM                           END MENU
@@ -779,8 +791,8 @@ echo modprobe xt_NETMAP
 echo cat ^>^> /etc/firewall.user ^<^< 'EOF'
 echo.
 echo # BESTTIC - WireGuard NETMAP
-echo iptables -t nat -A prerouting_wireguard_rule -d 10.201.2.0/24 -j NETMAP --to 192.168.20.0/24
-echo iptables -t nat -A postrouting_wireguard_rule -s 192.168.20.0/24 -j NETMAP --to 10.201.2.0/24
+echo iptables -t nat -A prerouting_wireguard_rule -d %LAN_WG_IP_FORMATED%/24 -j NETMAP --to %ROUTER_LAN_IP_FORMATED%/24
+echo iptables -t nat -A postrouting_wireguard_rule -s %ROUTER_LAN_IP_FORMATED%/24 -j NETMAP --to %LAN_WG_IP_FORMATED%/24
 echo EOF
 
 echo /etc/init.d/firewall restart

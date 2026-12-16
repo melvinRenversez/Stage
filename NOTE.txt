@@ -778,7 +778,7 @@ iptables -t nat -I POSTROUTING -o BESTTIC -s 192.168.20.0/24 -j NETMAP --to 10.2
 
 
 
-VOIP 
+VOIP (Wazo Platform)
 ---
 linephone
 
@@ -791,22 +791,14 @@ anuaire
 
 
 
+qm set 520 --cipassword 'Password!123'
 
 
 
 
 
 
-
-
-
-
-
-
-
-
-
-
+http://matrix.besttic.home.arpa
 
 
 

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex" />
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <meta name="theme-color" content="white" />
+  <link rel="stylesheet" href="/brand/colors.css?v=1" />
+  <link rel="stylesheet" href="/brand/tokens.css?v=1" />
+  <link rel="icon" href="/favicon-light.svg" type="image/svg+xml" />
+  <title></title>
+  <script type="module" crossorigin src="/assets/index-2026-11-24-d4ff0b5549.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/index-2026-11-24-d4ff0b5549.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-2026-11-24-d4ff0b5549.js">
+  <link rel="stylesheet" crossorigin href="/assets/style-2026-11-24-d4ff0b5549.css">
+</head>
+<body>
+  <noscript>
+    <div>
+      <div class="overlay-content">
+        <img src="/tlt_networks_logo.svg" /><br /><br /><br /><br />
+        <h4>JavaScript required!</h4>
+        <p>In order to use web interface, please enable JavaScript in your browser settings.</p>
+        <br />
+        <a href=""><button class="btn">Refresh Page</button></a>
+      </div>
+    </div>
+  </noscript>
+  <script>
+    const d = document.documentElement
+    const f = document.querySelector('link[rel="icon"]')
+    const themes = ['light', 'dark', 'auto']
+    const storedTheme = localStorage.getItem('theme')
+    const validTheme = themes.includes(storedTheme) ? storedTheme : 'auto'
+    const resolvedTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    if (validTheme === 'auto') {
+      d.classList.add(resolvedTheme)
+      f.href = resolvedTheme === 'dark' ? '/favicon-dark.svg' : '/favicon-light.svg'
+    } else {
+      d.classList.add(validTheme)
+      f.href = validTheme === 'dark' ? '/favicon-dark.svg' : '/favicon-light.svg'
+    }
+    const meta = document.querySelector('meta[name="theme-color"]')
+    meta.content = getComputedStyle(d).getPropertyValue('--theme-bg-page').trim()
+  </script>
+  <div id="app"></div>
+  <div id="teleport-root"></div>
+  <script>
+    {
+      let scripts = Array.from(document.querySelectorAll("script[src]:not([data-allow-fail='true'])"))
+      scripts.forEach(el => (el.onerror = e => location.reload()))
+    }
+  </script>
+</body>
+</html>
