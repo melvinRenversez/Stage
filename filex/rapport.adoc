@@ -1,0 +1,207 @@
+= Documentation technique : FileX
+Melvin Renversez
+v1.0, 23-11-2026
+:toc: left
+:toc-title: Sommaire
+:docinfo: shared
+:toclevels: 4
+:sectnums:
+:sectnumlevels: 3
+:icons: font
+:source-highlighter: highlight.js
+:copy-to-clipboard:
+:autofit-option:
+:image-resources:
+:imagesdir: ./images
+:imagesoutdir: ./images
+:pdf-page-size: A4
+:pdf-theme: theme.yml
+:pdf-themesdir: .
+
+== Accéder au panneau d'administration
+
+=== Ouvrir le menu utilisateur
+
+Cliquez sur votre image de profil, située en haut à droite de la fenêtre.
+
+image::image.png[]
+
+=== Ouvrir le panneau d'administration
+
+Dans le menu qui apparaît, sélectionnez `Admin panel`.
+
+image::image-1.png[]
+
+== Ajouter un utilisateur
+
+=== Accéder à la gestion des utilisateurs
+
+Une fois dans le <<_accéder_au_panneau_d_administration,panneau d'administration>> (`Admin panel`), vous pouvez accéder à la gestion des utilisateurs.
+
+Ouvrez le menu déroulant `People`, situé en haut de la page, puis sélectionnez `Users`.
+
+image::image-2.png[]
+
+=== Créer un utilisateur
+
+Sélectionnez `Add user` pour afficher le formulaire de création d'un nouvel utilisateur.
+
+image::image-3.png[]
+
+Renseignez les champs du formulaire, puis cliquez sur `Create`.
+
+image::image-4.png[]
+
+=== Vérifier et modifier un utilisateur
+
+Votre nouvel utilisateur apparaîtra alors dans la liste des utilisateurs.
+
+image::image-5.png[]
+
+Vous pouvez également modifier un utilisateur en cliquant sur `Action`, puis sur `Edit`.
+
+image::image-6.png[]
+
+== Ajouter un stockage
+
+=== Accéder à la gestion des stockages
+
+Une fois dans le <<_accéder_au_panneau_d_administration,panneau d'administration>> (`Admin panel`), ouvrez le menu déroulant `Files & Storage`, puis sélectionnez `Storages`.
+
+image::image-7.png[]
+
+Vous accéderez alors à la liste des stockages existants.
+
+=== Créer un stockage
+
+Pour ajouter un nouveau stockage, cliquez sur le bouton `Add storage`.
+
+image::image-8.png[]
+
+Dans un premier temps, donnez un nom à votre stockage. Par exemple : `Comptabilite`.
+
+image::image-9.png[]
+
+=== Définir le chemin de stockage
+
+Faites ensuite défiler la page jusqu'au champ `Filesystem path`.
+
+Renseignez obligatoirement un chemin commençant par `/srv/files`, puis ajoutez le nom de votre stockage à la suite.
+
+Dans cet exemple, le chemin est `/srv/files/comptabilite`.
+
+Cliquez ensuite sur `Create` pour créer votre stockage.
+
+image::image-10.png[]
+
+=== Attribuer les droits d'accès
+
+Une fois le stockage créé, faites défiler la page jusqu'à la section `Access`.
+
+Vous pouvez alors saisir le nom de l'utilisateur auquel vous souhaitez donner accès au stockage. Dans cet exemple, il s'agit de `toto@filex.com`.
+
+image::image-11.png[]
+
+Vous pouvez ensuite sélectionner son rôle au sein du stockage :
+
+* `Viewer` : permet uniquement de consulter les fichiers.
+* `Editor` : permet de consulter et de modifier les fichiers.
+* `Owner` : donne les droits de gestion du stockage.
+
+image::image-12.png[]
+
+Cliquez sur l'utilisateur souhaité afin de l'ajouter à la liste des personnes autorisées.
+
+image::image-13.png[]
+
+NOTE: Vous pouvez ajouter plusieurs utilisateurs à un même stockage, mais également attribuer des accès à un groupe.
+
+== Installer l'application desktop
+
+=== Télécharger l'application
+
+Vous pouvez télécharger l'application FileX Desktop depuis le link:https://apps.microsoft.com/detail/9PKXDJLVZWXW?hl=neutral&gl=CM&ocid=pdpshare[Microsoft Store].
+
+Sous Linux, vous pouvez également l'installer à l'aide de Snap avec la commande suivante :
+
+[source,bash]
+----
+sudo snap install filex-app
+----
+
+=== Ouvrir l'application
+
+Une fois l'installation terminée, lancez l'application. Vous obtiendrez l'interface suivante :
+
+image::image-14.png[]
+
+=== Renseigner l'adresse du serveur
+
+Saisissez l'adresse de votre serveur FileX. Dans cet exemple : `http://10.20.20.108`.
+
+image::image-15.png[]
+
+Cliquez ensuite sur `Continue on the web`.
+
+=== Autoriser la connexion HTTP
+
+Cliquez sur `Allow HTTP` afin d'autoriser la connexion au serveur utilisant le protocole HTTP.
+
+image::image-16.png[]
+
+Une fois sur la page web, renseignez vos identifiants, puis cliquez sur `Se connecter`.
+
+image::image-17.png[]
+
+=== Finaliser la connexion
+
+Cliquez sur `Ouvrir ce lien` lorsque votre navigateur vous le propose.
+
+image::image-18.png[]
+
+Vous accéderez alors à votre compte FileX directement depuis l'application desktop.
+
+L'application affichera les stockages auxquels votre utilisateur a accès. Dans cet exemple, seul le stockage `Comptabilite` est accessible. Vous retrouverez également votre avatar en haut à droite de la fenêtre.
+
+image::image-19.png[]
+
+== Réinitialiser le mot de passe administrateur
+
+=== Accéder à la machine virtuelle depuis Proxmox
+
+Rendez-vous sur l'interface web de Proxmox à l'adresse suivante : `https://pve:8006/`.
+
+Une fois connecté à Proxmox, recherchez la machine virtuelle `520 LineX`, puis double-cliquez dessus.
+
+image::image-20.png[]
+
+=== Ouvrir la console
+
+Sélectionnez ensuite l'onglet `Console`.
+
+image::image-21.png[]
+
+NOTE: Appuyez régulièrement sur la touche `Entrée` jusqu'à ce que l'invite de commande du terminal apparaisse.
+
+Pour plus de confort, vous pouvez également double-cliquer sur la console située à droite afin de l'ouvrir dans un onglet détaché, plus facile à utiliser.
+
+image::image-23.png[]
+
+=== Se connecter à la machine virtuelle
+
+Connectez-vous à l'aide des identifiants de la machine virtuelle.
+
+image::image-22.png[]
+
+=== Réinitialiser le mot de passe administrateur FileX
+
+Une fois connecté, exécutez la commande suivante :
+
+[source,bash]
+----
+docker exec -it filex filex admin reset-password --email admin@local
+----
+
+image::image-24.png[]
+
+Cette commande génère un nouveau mot de passe aléatoire pour le compte administrateur. Dans cet exemple, le mot de passe obtenu est : `dc63279661ca5091`.
